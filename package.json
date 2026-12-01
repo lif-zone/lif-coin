@@ -52,7 +52,7 @@
     "ws": "^8.19.0"
   },
   "lif": {
-    "webapp": "./browser/main.tsx",
+    "webapp": "./browser/_main.js",
     "overrides": {
       "assert": "^1.5.1",
       "buffer": "6.0.3",
