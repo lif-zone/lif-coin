@@ -1584,3 +1584,19 @@ status hash. blockchain.scripthash.listunspent reports 0 for mempool outputs.
 Sanity check on regtest: parent 0, child -1, both get the block height when
 confirmed; notifications sent at each step.
 ---
+USER:
+So lets start with the electrum server bug. Can you fix it in
+lif-coin/lib/node/http.js? (blockchain.transaction.broadcast answers with
+the txid also for a TX the node rejected)
+
+CLAUDE:
+lib/node/http.js: blockchain.transaction.broadcast calls mempool.addTX()
+itself instead of node.sendTX(), which hid a rejected TX (VerifyError of
+score 0, as a double spend) and an orphan one. A rejected TX answers
+{error: 'rejected: <reason>', code: -26}, an orphan one
+{error: 'rejected: missing inputs', code: -25}. A TX already in the mempool
+answers its txid, as in bitcoin.
+Sanity check on an in-memory regtest node: first send and a repeated send
+give the txid; a double spend, an orphan and an already confirmed TX give
+the error.
+---
