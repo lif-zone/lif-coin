@@ -369,19 +369,36 @@ Post release:
   + fork all bcoin-org modules imported in lif-coin
   + make it work with lifnet (node<->browser will communicate of lifnet)
   + make it work with sockets over lifnet (tcp_out server)
-* lif-net out
++ UI solution to update version: instead of
+  Devtools->Application->Service Worker->Update->Unregister
++ kernel.js cache_store: a patched file (lif.patches) is cached by URL only,
+  so a changed patch is not seen. add a hash of its patch to the cache key.
+  specially when parent patching dependency npm/gits modules.
++ lif-net for BlueWallet
   + add jsonrpc over tcp/tls support
   + use lif:net/jsonrpc/tcp for btc bluewallet electrum server access
     or lif:bitcoin/electrum
   + implement lifcoin tcp socket via lif:net/lifcoin/node out TCP proxy
++ add support for webapp lfile to go via exports expansion (and alt if easy)
+- fix caching and F5 reload sw: detect refresh in boot.js
+  performance.getEntriesByType('navigation') reload back forward navigate
+  prerender and load sw?revalidate=1, which tells kernel.js fetch() to
+  use revalidate options to revalidate etag/lmod
+  mayne move part of kernel to sw_boot.js
+  check that in DB and caches only cachable stuff is there
+- improve perf of npm version list: https://registry.npmjs.org/express
+  make sure to use ETag/LMod on request, and make sure 304 response.
+- lif-net incoming server connection
   - add lif-kernel outgoing connections to github lif:net/ip_bridge/http_out.
     and lif_fetch('https://github.com/lif-zone/lif-kernel.git/info/refs?...')
   - Lifnet.init() on node always adds ws://localhost:1842, also when only
     --peer is wanted.
   - connect errors are all prefixed "no good <topic> servers online:", which
     hides the real cause (refused, policy, timeout).
-+ UI solution to update version: instead of
-  Devtools->Application->Service Worker->Update->Unregister
+  - implement lifcoin tcp socket via lif:net/lifcoin/node incoming TCP proxy
+    Maybe map IPs to virtual 172.16.0.0/15
+    allocate virtual IP for server. each local
+    server remembers its IP<->rg_id mapping. once finished - reuse oldest.
 - support 2 VPS: support ns1 ns2 on different IPs: need acme ssl co-ordination in
   startup: proxy dns _acme-challenge from ns2 ns3... to ns1.
   Also need to transport the cert and key from ns1 to ns2 ns3...
@@ -391,22 +408,6 @@ Post release:
   for ns2 to ask fron ns1 for the certificates. ns1 to validate will
   connect back https, validate the self-signed cert match, and then submit
   the key to ns2.
-- fix caching and F5 reload sw: detect refresh in boot.js
-  performance.getEntriesByType('navigation') reload back forward navigate
-  prerender and load sw?revalidate=1, which tells kernel.js fetch() to
-  use revalidate options to revalidate etag/lmod
-  mayne move part of kernel to sw_boot.js
-  check that in DB and caches only cachable stuff is there
-+ kernel.js cache_store: a patched file (lif.patches) is cached by URL only,
-  so a changed patch is not seen. add a hash of its patch to the cache key.
-  specially when parent patching dependency npm/gits modules.
-- improve perf of npm version list: https://registry.npmjs.org/express
-  make sure to use ETag/LMod on request, and make sure 304 response.
-- lif-net incoming server connection
-  implement lifcoin tcp socket via lif:net/lifcoin/node incoming TCP proxy
-  Maybe map IPs to virtual 172.16.0.0/15
-  allocate virtual IP for server. each local
-  server remembers its IP<->rg_id mapping. once finished - reuse oldest.
 
 Features
 --------
