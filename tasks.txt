@@ -380,6 +380,7 @@ Post release:
     or lif:bitcoin/electrum
   + implement lifcoin tcp socket via lif:net/lifcoin/node out TCP proxy
 + add support for webapp lfile to go via exports expansion (and alt if easy)
+- add tmp preview. Also in Wallet add preview button?
 - fix caching and F5 reload sw: detect refresh in boot.js
   performance.getEntriesByType('navigation') reload back forward navigate
   prerender and load sw?revalidate=1, which tells kernel.js fetch() to
