@@ -2,7 +2,7 @@ import React from 'react';
 import {render} from 'react-dom';
 import {createRoot} from 'react-dom/client';
 import {html_favicon_set, html_stylesheet_add} from 'lif-kernel/util';
-let App = (await import('./app.jsx')).default;
+import App from './app.jsx';
 html_favicon_set(import.meta.resolve('./lif_node.png'));
 html_stylesheet_add(import.meta.resolve('./style.css'));
 // start app
