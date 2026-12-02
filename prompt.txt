@@ -1600,3 +1600,19 @@ Sanity check on an in-memory regtest node: first send and a repeated send
 give the txid; a double spend, an orphan and an already confirmed TX give
 the error.
 ---
+USER:
+An address with many transactions: electrum returns only part of them
+(lif1qqlc8l9j8guf0njyqegzdyyuj4ayg0rupygettr, last TX on block 829).
+Validate with a direct query and suggest a fix. (after comparing to the
+limits of the BTC electrum servers:) So update the max to 10000
+
+CLAUDE:
+lib/indexer/addrindexer.js: the default maxTxs (the number of TXs of one
+address that the address index returns when no limit is given) is 10000
+instead of 100. The electrum calls get_history, get_balance, listunspent
+and subscribe give no limit, so they were cut to the oldest 100.
+Sanity check on an in-memory regtest node: an address with 150 TXs gives
+150 history entries.
+Not changed: above 10000 the answer is still cut without an error; the REST
+default of 100 (lib/node/http.js maxTxs).
+---
