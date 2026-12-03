@@ -1668,3 +1668,31 @@ block (peer.height, peer.bestHeight); else "Syncing N% of best".
 Browser check, a full sync: Syncing 7%...94% of 1,311, then
 "Block height 1,311 (57 sec ago) | Synced".
 ---
+USER:
+lif-wallet mined a valid header for block 1313 and the server answered
+"Verification failure: high-hash". Dig into why the stored offer changed,
+then implement: many logical blocks (tx set + coinbase) held concurrently,
+sharing their txs.
+
+CLAUDE:
+Cause: all the offers of a tip shared one block template, and every
+get_template called attempt.setAddresses(), which makes a new coinbase (new
+addresses, and a random nonce also for the same addresses). So any later
+get_template broke the earlier offers: the block rebuilt on submit had
+another merkle root. Also: a template assembled after a mempool change was
+never used (if (!mo.attempt)).
+lib/node/http.js:
+- mine_attempt_get(): uses the newest template (await mo.attempt_wait); a
+  failed assembly is retried on the next request; a tip change while
+  assembling starts over. The offer keeps its template and its coinbase
+  (left, right). The header time is not below the template's time.
+- mine_submit_header(): sets the offer's coinbase on its template, rebuilds
+  the block, and checks its 80 bytes equal the submitted header ("offer
+  does not rebuild the submitted header"). A win for an old tip gets
+  "winning target for an old tip" (it was added as a side block and
+  answered "block added").
+Regtest check, two miners on one tip: before the fix the first miner got
+high-hash; after it both orders are accepted and pay the right address; a
+tx that comes later gets into the next template; an offer made before a
+newer template is still accepted.
+---
