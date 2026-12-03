@@ -1652,3 +1652,19 @@ Network, Version, Uptime, Difficulty, Network hashrate, Mempool size, Min
 fee rate. Helpers: duration_text(), hashrate_text().
 Browser check: lif node started, both screens show the values.
 ---
+USER:
+1) move the stats line to a new line below the start/options line.
+2) bug: around block 500-550 of 1309 the "Syncing ZZZ%" turned into
+"Synced", while the block height continued to grow.
+
+CLAUDE:
+browser/app.jsx:
+1) the stats are in their own div below the Start/Options line.
+2) cause: chain.synced is set when the tip is past the last checkpoint
+(500) and younger than network.block.maxTipAge (30 days on lifmain). The
+blocks around 500-550 are about 30 days old, so it was set there. The line
+now shows "Synced" only when chain.synced and no peer reports a higher
+block (peer.height, peer.bestHeight); else "Syncing N% of best".
+Browser check, a full sync: Syncing 7%...94% of 1,311, then
+"Block height 1,311 (57 sec ago) | Synced".
+---
