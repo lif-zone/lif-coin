@@ -61,6 +61,81 @@ async function start_node(coin){
   node_ref = mod.get_node?.();
 }
 
+// High level stats of the running node. undefined until the node is up.
+// best: the highest block height the connected peers reported
+function node_stats(){
+  let node = node_ref;
+  if (!node?.chain?.tip)
+    return;
+  let best = 0;
+  for (let peer = node.pool.peers.head(); peer; peer = peer.next)
+    best = Math.max(best, peer.height);
+  return {height: node.chain.height, synced: node.chain.synced, best,
+    tip_time: node.chain.tip.time, peers: node.pool.peers.size(),
+    mempool: node.mempool ? node.mempool.map.size : 0};
+}
+
+let num = n=>n.toLocaleString('en-US');
+
+// a duration in seconds: '45 sec', '3 min', '2 h', '5 d'
+function duration_text(sec){
+  sec = Math.max(0, Math.floor(sec));
+  if (sec<60)
+    return sec+' sec';
+  if (sec<60*60)
+    return Math.floor(sec/60)+' min';
+  if (sec<24*60*60)
+    return Math.floor(sec/60/60)+' h';
+  return Math.floor(sec/24/60/60)+' d';
+}
+
+function difficulty_text(d){
+  return d>=1000 ? num(Math.round(d)) : ''+Number(d.toPrecision(4));
+}
+
+function hashrate_text(hps){
+  let units = ['H/s', 'kH/s', 'MH/s', 'GH/s', 'TH/s', 'PH/s', 'EH/s'];
+  let i = 0;
+  for (; hps>=1000 && i<units.length-1; i++)
+    hps /= 1000;
+  return hps.toFixed(i ? 2 : 0)+' '+units[i];
+}
+
+function stats_text(stats){
+  let status = 'Synced';
+  if (!stats.synced){
+    status = 'Syncing';
+    if (stats.best>stats.height){
+      status += ' '+Math.floor(100*stats.height/stats.best)+'% of '
+        +num(stats.best);
+    }
+  }
+  return 'Block height '+num(stats.height)
+    +' ('+duration_text(Date.now()/1000-stats.tip_time)+' ago)'
+    +' | '+status+' | Peers '+stats.peers+' | Mempool '
+    +num(stats.mempool)+' TX'+(stats.mempool==1 ? '' : 's');
+}
+
+// More stats of the running node, for the Options screen: [[name, value]]
+async function node_info(){
+  let node = node_ref;
+  if (!node?.rpc || !node.chain?.tip)
+    return;
+  let call = method=>node.rpc.execute({method, params: []});
+  let net = await call('getnetworkinfo');
+  let mining = await call('getmininginfo');
+  let mempool = await call('getmempoolinfo');
+  return [
+    ['Network', node.network.type],
+    ['Version', net.version],
+    ['Uptime', duration_text(node.uptime())],
+    ['Difficulty', difficulty_text(mining.difficulty)],
+    ['Network hashrate', hashrate_text(mining.networkhashps)],
+    ['Mempool size', num(mempool.bytes)+' bytes'],
+    ['Min fee rate', mempool.mempoolminfee+' per kB'],
+  ];
+}
+
 // URL
 function url_coin(){
   let path = location.pathname;
@@ -110,6 +185,35 @@ const App = ()=>{
   let [rpcCmd, setRpcCmd] = useState('');
   let [rpcResult, setRpcResult] = useState('');
   let logRef = useRef(null);
+  let [stats, setStats] = useState('');
+
+  // node stats, once a second while running
+  useEffect(()=>{
+    if (!running)
+      return;
+    let iv = setInterval(()=>{
+      let st = node_stats();
+      setStats(st ? stats_text(st) : '');
+    }, 1000);
+    return ()=>clearInterval(iv);
+  }, [running]);
+
+  // more stats, in the Options screen
+  let [info, setInfo] = useState(null);
+  useEffect(()=>{
+    if (!running || screen!='options')
+      return;
+    let update = async()=>{
+      try {
+        setInfo(await node_info());
+      } catch(e){
+        con.error('node info failed: '+e);
+      }
+    };
+    update();
+    let iv = setInterval(update, 2000);
+    return ()=>clearInterval(iv);
+  }, [running, screen]);
 
   // sync log_lines to state
   useEffect(()=>{
@@ -206,6 +310,12 @@ const App = ()=>{
     return (<div style={{padding: 20, fontFamily: 'monospace'}}>
       <h2>Options</h2>
       <button onClick={go_back}>&larr; Back</button>
+      {stats && <div style={{marginTop: 20}}>{stats}</div>}
+      {info && <table style={{marginTop: 10}}><tbody>
+        {info.map(([name, val])=><tr key={name}>
+          <td style={{paddingRight: 20}}>{name}</td><td>{val}</td>
+        </tr>)}
+      </tbody></table>}
       <div style={{marginTop: 20}}>
         <form onSubmit={do_rpc}>
           <input type="text" value={rpcCmd}
@@ -253,6 +363,8 @@ const App = ()=>{
         : <button onClick={()=>do_start(coin)}>Start</button>}
       {running && <button onClick={go_options}
         style={{marginLeft: 10}}>Options</button>}
+      {running && stats &&
+        <span style={{marginLeft: 10}}>{stats}</span>}
     </div>
     <textarea ref={logRef} readOnly value={logText}
       style={{
