@@ -1616,3 +1616,39 @@ Sanity check on an in-memory regtest node: an address with 150 TXs gives
 Not changed: above 10000 the answer is still cut without an error; the REST
 default of 100 (lib/node/http.js maxTxs).
 ---
+USER:
+in lif-coin/browser webapp, add a github icon on the top right, linking to
+the lif-zone/lif-coin github page. Do not commit the icon: take it from
+where lif-start takes it.
+
+CLAUDE:
+browser/app.jsx: in the title line, a link to
+https://github.com/lif-zone/lif-coin floated to the right, with the icon
+/.lif/git/github.com/primer/octicons/icons/mark-github-24.svg (fetched by
+the kernel from primer/octicons, as lif-start does). Same height as the LIF
+logo (1.2em).
+---
+USER:
+browser webapp: on the line of the Start button, after started, show block
+height, status (syncing/synced) and mempool size.
+
+CLAUDE:
+browser/app.jsx: node_stats() reads the running node once a second:
+chain.height, chain.synced, the highest height the peers reported, and
+mempool.map.size. stats_text() shows, after the Options button:
+"Block height 88 | Syncing 6% of 1,307 | Mempool 0 TXs", or "Synced".
+Browser check: lif node started, the line shows and advances.
+---
+USER:
+yes: add peers and last block age. Block height is the most important and
+is first, in the main screen. The rest goes to the Options screen.
+
+CLAUDE:
+browser/app.jsx: the main line is now
+"Block height 213 (56 d ago) | Syncing 16% of 1,308 | Peers 8 | Mempool 0 TXs".
+The Options screen shows the same line and a table, updated every 2
+seconds by node_info() (rpc getnetworkinfo, getmininginfo, getmempoolinfo):
+Network, Version, Uptime, Difficulty, Network hashrate, Mempool size, Min
+fee rate. Helpers: duration_text(), hashrate_text().
+Browser check: lif node started, both screens show the values.
+---
