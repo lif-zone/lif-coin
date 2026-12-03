@@ -381,8 +381,8 @@ Post release:
   + implement lifcoin tcp socket via lif:net/lifcoin/node out TCP proxy
 + add support for webapp lfile to go via exports expansion (and alt if easy)
 + electrum limited to 100 TXs per address: updated 10,000
-* Verification failure: high-hash hash_err.txt
-* mining does not change address every successful mine
++ Verification failure: high-hash hash_err.txt
++ mining does not change address every successful mine
 * when instant mining - if no server online - no clear error msg
 - add tmp preview. Also in Wallet add preview button?
 - fix caching and F5 reload sw: detect refresh in boot.js
