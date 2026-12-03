@@ -223,6 +223,12 @@ const App = ()=>{
 
   return (<div style={{padding: 20, fontFamily: 'monospace'}}>
     <h1 style={{fontSize: '2em', margin: '10px 0'}}>
+      <a href="https://github.com/lif-zone/lif-coin" title="GitHub"
+        style={{float: 'right'}}>
+        <img style={{height: '1.2em', verticalAlign: 'middle'}}
+          src="/.lif/git/github.com/primer/octicons/icons/mark-github-24.svg"
+        />
+      </a>
       <img src="/.lif/npm/lif-kernel/lif.svg" style={{height: '1.2em',
         verticalAlign: 'middle', marginRight: 8}} />
       Lifcoin, the browser full node</h1>
