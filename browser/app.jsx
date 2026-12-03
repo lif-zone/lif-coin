@@ -69,7 +69,7 @@ function node_stats(){
     return;
   let best = 0;
   for (let peer = node.pool.peers.head(); peer; peer = peer.next)
-    best = Math.max(best, peer.height);
+    best = Math.max(best, peer.height, peer.bestHeight);
   return {height: node.chain.height, synced: node.chain.synced, best,
     tip_time: node.chain.tip.time, peers: node.pool.peers.size(),
     mempool: node.mempool ? node.mempool.map.size : 0};
@@ -102,8 +102,11 @@ function hashrate_text(hps){
 }
 
 function stats_text(stats){
+  // chain.synced alone is not enough: it is set as soon as the tip is
+  // younger than network.block.maxTipAge (30 days on lifmain), which is long
+  // before the last block. So the peers must also have no higher block.
   let status = 'Synced';
-  if (!stats.synced){
+  if (!stats.synced || stats.best>stats.height){
     status = 'Syncing';
     if (stats.best>stats.height){
       status += ' '+Math.floor(100*stats.height/stats.best)+'% of '
@@ -363,9 +366,8 @@ const App = ()=>{
         : <button onClick={()=>do_start(coin)}>Start</button>}
       {running && <button onClick={go_options}
         style={{marginLeft: 10}}>Options</button>}
-      {running && stats &&
-        <span style={{marginLeft: 10}}>{stats}</span>}
     </div>
+    {running && stats && <div style={{margin: '10px 0'}}>{stats}</div>}
     <textarea ref={logRef} readOnly value={logText}
       style={{
         width: '100%', height: '70vh', fontFamily: 'monospace',
