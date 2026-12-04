@@ -4,11 +4,11 @@ export SYSTEMD_PAGER=cat
 if [ "$1" == start ] ; then
   sudo systemctl daemon-reload
   sudo systemctl start lif-kernel
-  sudo systemctl status lif-kernel
+  sudo systemctl status --no-pager lif-kernel
   sudo systemctl start lif-coin
-  sudo systemctl status lif-coin
+  sudo systemctl status --no-pager lif-coin
   sudo systemctl start lif-coin-lifnet
-  sudo systemctl status lif-coin-lifnet
+  sudo systemctl status --no-pager lif-coin-lifnet
 elif [ "$1" == stop ] ; then
   sudo systemctl stop lif-kernel || true
   sudo systemctl stop lif-coin || true
@@ -16,15 +16,15 @@ elif [ "$1" == stop ] ; then
 elif [ "$1" == restart ] ; then
   sudo systemctl daemon-reload
   sudo systemctl restart lif-kernel
-  sudo systemctl status lif-kernel
+  sudo systemctl status --no-pager lif-kernel
   sudo systemctl restart lif-coin
-  sudo systemctl status lif-coin
+  sudo systemctl status --no-pager lif-coin
   sudo systemctl restart lif-coin-lifnet
-  sudo systemctl status lif-coin-lifnet
+  sudo systemctl status --no-pager lif-coin-lifnet
 elif [ "$1" == status ] ; then
-  sudo systemctl status lif-kernel || true
-  sudo systemctl status lif-coin || true
-  sudo systemctl status lif-coin-lifnet || true
+  sudo systemctl status --no-pager lif-kernel || true
+  sudo systemctl status --no-pager lif-coin || true
+  sudo systemctl status --no-pager lif-coin-lifnet || true
 elif [ "$1" == enable ] ; then
   sudo systemctl enable lif-kernel
   sudo systemctl enable lif-coin
