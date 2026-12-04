@@ -383,8 +383,8 @@ Post release:
 + electrum limited to 100 TXs per address: updated 10,000
 + Verification failure: high-hash hash_err.txt
 + mining does not change address every successful mine
-* when instant mining - if no server online - no clear error msg
-- add tmp preview. Also in Wallet add preview button?
++ when instant mining - if no server online - no clear error msg
++ add tmp preview. Also in Wallet add preview button?
 - fix caching and F5 reload sw: detect refresh in boot.js
   performance.getEntriesByType('navigation') reload back forward navigate
   prerender and load sw?revalidate=1, which tells kernel.js fetch() to
