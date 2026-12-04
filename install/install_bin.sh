@@ -12,4 +12,5 @@ SERV_FILES="lif-kernel.service lif-coin.service lif-coin-lifnet.service"
 for i in $SERV_FILES; do
   sudo cp ./$i /etc/systemd/system/
 done
+hash -r
 echo "completed install ~/bin scripts and systemd"
