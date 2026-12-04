@@ -1,5 +1,6 @@
 #!/bin/bash -e
 
+export SYSTEMD_PAGER=cat
 if [ "$1" == start ] ; then
   sudo systemctl daemon-reload
   sudo systemctl start lif-kernel
