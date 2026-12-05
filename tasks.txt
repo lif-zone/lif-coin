@@ -299,6 +299,8 @@ Post release:
   + ask electrum only for what is missing
   + handle multi-version chains (re-orgs). define 'safe' distance, to be
     3 blocks in bitcoin. 6 blocks in lif (amount of time to show conflicts)
+  + add support for websocket subscription on new transactions, and updating
+    accordingly. including tx from mempool (for instant mining win feedback).
 + Taproot support (BIP 340/341/342)
   + Phase 1 — Foundation:
     + Add `VERIFY_TAPROOT` flag + related flags in `lib/script/common.js`
@@ -385,16 +387,17 @@ Post release:
 + mining does not change address every successful mine
 + when instant mining - if no server online - no clear error msg
 + add tmp preview. Also in Wallet add preview button?
-* fix caching and F5 reload sw: detect refresh in boot.js
++ fix caching and F5 reload sw: detect refresh in boot.js
   performance.getEntriesByType('navigation') reload back forward navigate
   prerender and load sw?revalidate=1, which tells kernel.js fetch() to
   use revalidate options to revalidate etag/lmod
   mayne move part of kernel to sw_boot.js
   check that in DB and caches only cachable stuff is there
-  - improve perf of npm version list: https://registry.npmjs.org/express
+  + improve perf of npm version list: https://registry.npmjs.org/express
     make sure to use ETag/LMod on request, and make sure 304 response.
-  - hi.hs progress_error reload, add /,lif/kernel/memory_clear for the Reload
+  + hi.hs progress_error reload, add /,lif/kernel/memory_clear for the Reload
     button.
+- instant mine: funding payouts for multiple wins - make sure no addr reuse
 - lif-net incoming server connection
   - add lif-kernel outgoing connections to github lif:net/ip_bridge/http_out.
     and lif_fetch('https://github.com/lif-zone/lif-kernel.git/info/refs?...')
@@ -425,24 +428,23 @@ Features
 
 Low priority:
 -------------
+- instant gh.js: gh--lif-zone--lif-basic.pub.site
 - inscriptions:
   http://start.localhost:1842/.lif/bitcoin/inscription/c6040c06144c8c95276e34b889cd28cc916425525ec7711a969f17f2c8ef9bd9i0
-- add support for websocket subscription on new transactions, and updating
-  accordingly. including tx from mempool (for instant mining win feedback).
-- instant mine: funding payouts for multiple wins
-- instant mining: add request for reduced fees, by providing prev tx, and
-  asking to update it.
+- add support for IPFS: wikipedia page
+  https://bafybeiemxf5abjwjbikoz4mc3a3dla6ual3jsgpdr4cjr3oz3evfyavhwq.ipfs.inbrowser.link/wiki/
 - add mining control CPU 5% - 100%, in drop down.
 - in CPU usage, it continues adding more mining threads - up to 4.
-- show in wallet tx list ALL txs with lif_kv. today it shows only the last
-  tx per value.
+- lif-kv improvements
+  - show in wallet tx list ALL txs with lif_kv. today it shows only the last
+    tx per value.
+  - add support for kv_lif with only key and no val (missing 'val'):
+    this allows "passing" existing keys from inputs to different
+    specific outputs in same transaction, without modifing values.
+  - add support for any str (not only utf8/json) in lif kv server.
 - remove semver_full.js
 - add unit-tests pkg_transform_lookup
   - fix up glob_match
-- add support for kv_lif with only key and no val (missing 'val'):
-  this allows "passing" existing keys from inputs to different
-  specific outputs in same transaction, without modifing values.
-- add support for any str (not only utf8/json) in lif kv server.
 - add ipc keep alive: every 100ms update a place in memory. On the waiting
   side, if for 1000ms no update - it starts giving error messages
 - add support for lif no-cors via out servers routing requests in return
@@ -458,8 +460,6 @@ Low priority:
   - wtxid relay (BIP 339) — peers announce txs by witness txid instead of txid
   - addrv2 (BIP 155) — supports Tor v3, I2P, CJDNS addresses
   - Package relay — submit related txs as a package for CPFP fee evaluation
-- add support for IPFS: wikipedia page
-  https://bafybeiemxf5abjwjbikoz4mc3a3dla6ual3jsgpdr4cjr3oz3evfyavhwq.ipfs.inbrowser.link/wiki/
 - port bitcoin extension https://github.com/hwy419/bitcoin-wallet to lif
 - add LIF testnet: buy lifnet-test.com lifocin-test.com
 
