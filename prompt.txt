@@ -1696,3 +1696,31 @@ high-hash; after it both orders are accepted and pay the right address; a
 tx that comes later gets into the next template; an offer made before a
 newer template is still accepted.
 ---
+USER:
+I want lif-coin in the browser (~/lif-coin/browser) to be able to SERVE the
+electrumx websocket requests as a lif server, and as a first step have the
+lif-coin nodejs server serve electrum also on lif-net, directly from lif-coin
+code (today the external lifcoin_s.js of lif-kernel/net relays it).
+Decisions: uplink as lifcoin_s.js; same topic lifcoin/electrum for nodejs and
+the browser; off by default, enabled by --lifnet; lifcoin_s.js stays as is.
+
+CLAUDE:
+- lib/node/http.js: on_electrum() split. electrum_conn(t) is the electrum
+  connection of any transport (t.method, t.notify, t.is_open; returns
+  {close()}): methods, subscriptions, chain and mempool events.
+  on_electrum() is the websocket wrapper. New electrum_lifnet(lifnet):
+  lifnet.listen() on lifcoin/electrum (lifmain) or lifcoin_test/electrum
+  (liftest), each lifnet sock is an electrum_conn. In nodejs it adds the
+  default uplink. The empty init_websocket_rpc_lifnet() was removed.
+- bin/lif_node.js: --lifnet imports lif-kernel/lifnet and calls
+  node.http.electrum_lifnet(lifnet) after the node started. The import is
+  here since a dynamic import() of an ES module from the CommonJS http.js
+  never returned in the browser (lif-kernel).
+- browser/app.jsx: always passes --lifnet to lif_node (lif only: btc_node
+  has no such option). No URL flag, as the user asked.
+- Tested with a private no-peer lifnet router: nodejs node and browser node
+  answer electrum calls of a lifnet client; listeners are removed when the
+  client closes or exits; the websocket subscription test still passes.
+- nodejs needs the current lif-kernel: node_modules/lif-kernel of lif-coin is
+  2026.9.28, with the old lifnet API (no lifnet.set_opt, other listen).
+---

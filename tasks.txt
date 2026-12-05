@@ -385,14 +385,16 @@ Post release:
 + mining does not change address every successful mine
 + when instant mining - if no server online - no clear error msg
 + add tmp preview. Also in Wallet add preview button?
-- fix caching and F5 reload sw: detect refresh in boot.js
+* fix caching and F5 reload sw: detect refresh in boot.js
   performance.getEntriesByType('navigation') reload back forward navigate
   prerender and load sw?revalidate=1, which tells kernel.js fetch() to
   use revalidate options to revalidate etag/lmod
   mayne move part of kernel to sw_boot.js
   check that in DB and caches only cachable stuff is there
-- improve perf of npm version list: https://registry.npmjs.org/express
-  make sure to use ETag/LMod on request, and make sure 304 response.
+  - improve perf of npm version list: https://registry.npmjs.org/express
+    make sure to use ETag/LMod on request, and make sure 304 response.
+  - hi.hs progress_error reload, add /,lif/kernel/memory_clear for the Reload
+    button.
 - lif-net incoming server connection
   - add lif-kernel outgoing connections to github lif:net/ip_bridge/http_out.
     and lif_fetch('https://github.com/lif-zone/lif-kernel.git/info/refs?...')
