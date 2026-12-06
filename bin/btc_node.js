@@ -5,7 +5,7 @@ import '../browser/browser_env.js';
 import Network from '../lib/protocol/network.js';
 import FullNode from '../lib/node/fullnode.js';
 import Address from '../lib/primitives/address.js';
-import {ewait} from 'lif-kernel/util.js';
+import {ewait} from 'lif-kernel/util';
 import assert from 'bsert';
 import {readFileSync} from 'fs';
 

@@ -13,7 +13,7 @@ import Address from '../lib/primitives/address.js';
 import Script from '../lib/script/script.js';
 import MTX from '../lib/primitives/mtx.js';
 import Coin from '../lib/primitives/coin.js';
-import {ewait} from 'lif-kernel/util.js';
+import {ewait} from 'lif-kernel/util';
 import assert from 'bsert';
 
 function bech32(mnemonic, net){
