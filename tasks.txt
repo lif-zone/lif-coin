@@ -398,11 +398,11 @@ Post release:
   + hi.hs progress_error reload, add /,lif/kernel/memory_clear for the Reload
     button.
 * lif-kenrel loading
-  * close error window if it DID load at the end
-  - better error than fetch_err: Failed loading Service Worker
+  + close error window if it DID load at the end
+  + better error than fetch_err: Failed loading Service Worker
+  + add 'x' top right to exit err page, and clicking outside the box
+  + a progress call to kernel, to know if version correct, if its loading
   - a better test for internet connectivity, that bypasses kernel during load
-  - a progress call to kernel, to know if version correct, if its loading
-  * add 'x' top right to exit err page, and clicking outside the box
   - add npx lif-kernel to run localhost:1842
   - add npx lif-kernel . to run current package
   - add npx lif-kernel --domain my-node.com
