@@ -1855,3 +1855,13 @@ synced), "What it adds to bcoin". Disclaimer, Contribution and License are
 unchanged. browser/screenshot.png: the full node page, 1800x1120.
 Not checked: npx lif-serve in a fresh clone; npm install vs npm rebuild.
 ---
+USER:
+In the README.md, in "In the browser, by URL", add points with links: Full
+Lifcoin Node (fullnode.pub.site/?lif), Full Bitcoin Node
+(fullnode.pub.site/?btc), Bright Wallet (wallet.pub.site), BlueWallet
+(bluewallet.pub.site), Mine coins (wallet.pub.site/?mine=1).
+
+CLAUDE:
+README.md: added the five linked points under "In the browser, by URL",
+after the existing paragraph.
+---

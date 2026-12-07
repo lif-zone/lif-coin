@@ -25,6 +25,15 @@ among others ([see below](#what-it-adds-to-bcoin)).
 Open [fullnode.pub.site](https://fullnode.pub.site), choose **Lifcoin** or
 **Bitcoin**, and press **Start**. Nothing to install.
 
+- [Full Lifcoin Node](https://fullnode.pub.site/?lif): Run a Full Lifcoin
+  Node in the browser
+- [Full Bitcoin Node](https://fullnode.pub.site/?btc): Run a Full Bitcoin
+  Node in the browser
+- [Bright Wallet](https://wallet.pub.site): Open wallet in your browser
+- [BlueWallet](https://bluewallet.pub.site): Open BlueWallet in your browser
+- [Mine coins](https://wallet.pub.site/?mine=1): Mine and earn Lifcoin in
+  your browser
+
 ### In the browser, from your own machine
 
 ```
