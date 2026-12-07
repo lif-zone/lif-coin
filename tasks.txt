@@ -406,6 +406,11 @@ Post release:
   - add npx lif-kernel to run localhost:1842
   - add npx lif-kernel . to run current package
   - add npx lif-kernel --domain my-node.com
+- lif-wallet: unconfirmed tretransmit:
+  - add to confirmed and unconfirmed transaction page ability to view/copy
+    full transaction HEX
+  - add to unconfirmed tx page ability to broadcast again transaction.
+  - when refresh TX and have unconfirmed - do not delete them
 - instant mine: funding payouts for multiple wins - make sure no addr reuse
 - lif-net incoming server connection
   - add lif-kernel outgoing connections to github lif:net/ip_bridge/http_out.
