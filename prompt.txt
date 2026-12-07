@@ -1839,3 +1839,19 @@ removed; close() is as in bcoin. The fix of the mempool that was dropped at
 start stays (the tip is saved with each entry).
 Test (regtest node on disk, restart): 1 tx -> 1, 2 txs -> 2.
 ---
+USER:
+update README.md: a full Bitcoin and Lifcoin node in NodeJS and the browser,
+also an Electrum server; how to run it by URL (fullnode.pub.site), locally
+with npx lif-serve, and in NodeJS (bin/lif_node.js, bin/btc_node.js);
+BlueWallet and lif-wallet connect to its Electrum, also over lifnet when the
+node runs in a browser; Taproot and what was added since bcoin; a screenshot
+of the full node in the browser.
+
+CLAUDE:
+README.md: new top (title and sub-line with links, screenshot linked to
+fullnode.pub.site), "Run it" (by URL, npx lif-serve, NodeJS, ports),
+"Electrum server" (websocket /electrum, lifnet by default, served only while
+synced), "What it adds to bcoin". Disclaimer, Contribution and License are
+unchanged. browser/screenshot.png: the full node page, 1800x1120.
+Not checked: npx lif-serve in a fresh clone; npm install vs npm rebuild.
+---

@@ -1,25 +1,86 @@
-# Lifcoin
+# [Lifcoin](https://fullnode.pub.site) - Bitcoin & Lifcoin Full Node and Electrum Server
+
+### Runs in the [Browser](https://fullnode.pub.site) and in [Node.js](#in-nodejs)
+
+[<img src="browser/screenshot.png" width="100%">](https://fullnode.pub.site)
 
 [![lint](https://github.com/lif-zone/lif-coin/actions/workflows/lint.yml/badge.svg)](https://github.com/lif-zone/lif-coin/actions/workflows/lint.yml)
 [![test](https://github.com/lif-zone/lif-coin/actions/workflows/test.yml/badge.svg)](https://github.com/lif-zone/lif-coin/actions/workflows/test.yml)
 
-**Lifcoin** is JS implementation of the Lifcoin protocol, based on
-[**Bcoin**][bcoin] implementation, following the Bitcoin protocol.
+**lif-coin** is a full node for Bitcoin and for Lifcoin, written in
+JavaScript. The same code runs in Node.js and in a browser tab: it connects
+to peers, downloads and verifies the blockchain, and keeps it (on disk in
+Node.js, in IndexedDB in the browser).
 
-A web based HD BIP44/BIP84 wallet for LIF cointype 1842 is available
-at [LIF Wallet][LIF wallet]
+It is also an Electrum server, so a wallet can use your own node instead of
+someone else's server.
 
-The Lifcoin protocol provides domain naming services for the
-[LIF Network][lif.zone]
+It is based on [bcoin][bcoin], and adds what bcoin was missing, Taproot
+among others ([see below](#what-it-adds-to-bcoin)).
 
-## Install
+## Run it
+
+### In the browser, by URL
+
+Open [fullnode.pub.site](https://fullnode.pub.site), choose **Lifcoin** or
+**Bitcoin**, and press **Start**. Nothing to install.
+
+### In the browser, from your own machine
 
 ```
-$ git clone https://github.com/lif-zone/lif-coin
-$ cd lif-coin
-$ npm rebuild
-$ node ./browser/lif_node.js
+git clone https://github.com/lif-zone/lif-coin
+cd lif-coin
+npx lif-serve -p 3000
 ```
+
+Then open http://localhost:3000 in Chrome.
+
+### In Node.js
+
+```
+git clone https://github.com/lif-zone/lif-coin
+cd lif-coin
+npm install
+node bin/lif_node.js      # Lifcoin
+node bin/btc_node.js      # Bitcoin
+```
+
+The chain is kept under `~/lif.store`. Run either one with `--help` for the
+options.
+
+| | P2P port | HTTP port |
+|---|---|---|
+| Lifcoin | 8433 | 8432 |
+| Bitcoin | 8333 | 8332 |
+
+## Electrum server
+
+The node answers the Electrum protocol (`blockchain.scripthash.*`,
+`blockchain.transaction.*`, `blockchain.block.*`,
+`blockchain.headers.subscribe`, `blockchain.estimatefee`, `server.*`), in
+two ways:
+
+- **WebSocket**, at `/electrum` on the node's HTTP port (Node.js).
+- **lifnet**, the peer-to-peer network of [LIF][lif.zone], on by default
+  for both coins (`--no-lifnet` turns it off). A node running in a browser
+  tab serves it this way too, so a wallet can use a full node that runs in a
+  browser, with no server in between.
+
+Electrum is served only while the node is synced to the tip of the network,
+so a wallet never gets the history of a node that is behind.
+
+[BlueWallet for the web][bluewallet] and [lif-wallet][LIF wallet] connect to
+these Electrum services.
+
+## What it adds to bcoin
+
+- **Taproot**: BIP 340/341/342 validation (Schnorr signatures, key path and
+  script path spends, tapscript) and bech32m addresses.
+- **Electrum server**, built into the node.
+- **Runs in the browser**: a full node in a tab, with the chain in IndexedDB.
+- **Lifcoin**: its own network, the sha256lif proof of work, and a key-value
+  store on the chain that holds the domain names of the
+  [LIF Network][lif.zone].
 
 ## Disclaimer
 
@@ -51,3 +112,4 @@ See LICENSE for more info.
 [bcoin]: https://github.com/bcoin-org/bcoin
 [lif.zone]: https://lif.zone
 [LIF wallet]: https://github.com/lif-zone/lif-wallet
+[bluewallet]: https://github.com/lif-zone/BlueWallet
