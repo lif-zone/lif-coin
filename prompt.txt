@@ -1808,3 +1808,23 @@ that a mempool tx spends from another mempool tx is marked spent by the tx
 itself, so the view had no coin and tx.getFee() returned 0 (value too).
 lib/node/http.js: both call getCoinView(tx, true) (also_spent).
 ---
+USER:
+I restarted the nodejs lif nodes and their mempool disappeared: its not
+persistent. Write the mempool persistence fix.
+
+CLAUDE:
+Cause: next to the saved entries the mempool keeps the tip its valid for,
+and drops them at start when its not the chain tip (MempoolCache.verify()).
+_addBlock() does not save the tip when the mempool is empty at a block, so
+a tx that came after such a block was dropped at the next start. On lifcoin
+the mempool is empty at almost every block.
+lib/mempool/mempool.js: addEntry() saves the tip with each saved entry
+(cache.sync(this.tip)); close() flushes the cache before closing it (a
+flush is done only every 10 seconds).
+Test (regtest node on disk, nodejs, 110 blocks then txs): before the fix 2
+txs -> 0 after a restart, with "Mempool tip not consistent"; after it 1 -> 1
+(restart right after the tx) and 2 -> 2. A process that exits without
+close(): 2 -> 2 in the test (the 2nd tx came 11s after the 1st, so both were
+flushed). By the code, a tx that was not flushed yet (up to 10 seconds) is
+lost in that case.
+---
