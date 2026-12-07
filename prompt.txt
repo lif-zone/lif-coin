@@ -1765,3 +1765,27 @@ browser/app.jsx node_stats(): peers counts only the peers that finished
 their handshake (as node.synced_tip does), and best is taken from them.
 Browser check: the status line shows "Peers 3", the pool had 8.
 ---
+USER:
+The browser node shows 0 TXs in the mempool while the explorer shows two.
+Fix the mempool sync for lifcoin with bip37 (bloom service) plus asking at
+the tip. Write the change and a test.
+
+CLAUDE:
+Cause: a node gets a tx only when its announced; the 'mempool' request is
+sent only to a peer with the bloom service (bip37), which no lifcoin node
+ran with, and a node without bip37 disconnects a peer that asks.
+bin/lif_node.js: bip37: true.
+lib/node/fullnode.js synced_tip_update(): when synced_tip turns on and
+network.requestMempool, pool.sendMempool(): all the peers that serve it are
+asked.
+lib/net/pool.js handleMempool(): the answer is sent with peer.sendInv() and
+not queueInv(), so it includes what was already announced to that peer (a
+node asks during its sync too, and drops what it gets then).
+Test (two regtest nodes in memory, nodejs; A has a tx in its mempool, B
+starts later): without bip37 B does not get the tx; with it B gets it 0.3s
+after start. Slow sync case (B asks at height 0, syncs 8s later): without
+the ask at the tip the tx does not arrive; with it it arrives 0.4s after the
+sync starts. Before the sendInv() change the slow case failed also with the
+ask at the tip.
+Not tested: the real lifcoin network, the browser.
+---

@@ -61,6 +61,9 @@ async function start(opt={}){
     'persistent-mempool': true,
     'require-standard': false,
     incoming_sync: true,
+    // serve the mempool to a peer that asks for it (the 'mempool' message),
+    // so a new node gets the txs that wait since before it was connected
+    bip37: true,
     assist_before_sync: true,
     ...opt,
   });
