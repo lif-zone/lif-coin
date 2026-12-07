@@ -1789,3 +1789,11 @@ sync starts. Before the sendInv() change the slow case failed also with the
 ask at the tip.
 Not tested: the real lifcoin network, the browser.
 ---
+USER:
+change MEMPOOL_EXPIRY_TIME to 2 weeks
+
+CLAUDE:
+lib/protocol/policy.js: MEMPOOL_EXPIRY_TIME 72 hours -> 14 days (1209600
+seconds), as in bitcoin core. Its checked only when the mempool is over
+MEMPOOL_MAX_SIZE (100MB), so it changes little.
+---
