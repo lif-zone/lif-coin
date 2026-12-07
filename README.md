@@ -48,10 +48,10 @@ node bin/btc_node.js      # Bitcoin
 The chain is kept under `~/lif.store`. Run either one with `--help` for the
 options.
 
-| | P2P port | HTTP port |
-|---|---|---|
-| Lifcoin | 8433 | 8432 |
-| Bitcoin | 8333 | 8332 |
+| | P2P port | HTTP RPC port | Electrum WebSocket |
+|---|---|---|---|
+| Bitcoin | 8333 | 8332 | ws://IP:8332/electrum |
+| Lifcoin | 8433 | 8432 | ws://IP:8432/electrum |
 
 ## Electrum server
 
@@ -60,9 +60,9 @@ The node answers the Electrum protocol (`blockchain.scripthash.*`,
 `blockchain.headers.subscribe`, `blockchain.estimatefee`, `server.*`), in
 two ways:
 
-- **WebSocket**, at `/electrum` on the node's HTTP port (Node.js).
-- **lifnet**, the peer-to-peer network of [LIF][lif.zone], on by default
-  for both coins (`--no-lifnet` turns it off). A node running in a browser
+- **WebSocket**, at `/electrum` on the node's HTTP RPC port (Node.js).
+- **lifnet**, the peer-to-peer network of [LIF][lif.zone].
+  A node running in a browser
   tab serves it this way too, so a wallet can use a full node that runs in a
   browser, with no server in between.
 
