@@ -56,10 +56,8 @@ async function start_node(coin){
     lp.remove();
   }
   con.log('Running');
-  // lifcoin serves electrum on lifnet
+  // electrum is served on lifnet by default
   let argv = ['node', coin+'_node.js'];
-  if (coin=='lif')
-    argv.push('--lifnet');
   await mod.main(argv, {logger: g_logger, createSocket: connect});
   node_ref = mod.get_node?.();
 }
@@ -70,11 +68,16 @@ function node_stats(){
   let node = node_ref;
   if (!node?.chain?.tip)
     return;
-  let best = 0;
-  for (let peer = node.pool.peers.head(); peer; peer = peer.next)
+  // peers: those that finished their handshake, as node.synced_tip counts
+  let best = 0, peers = 0;
+  for (let peer = node.pool.peers.head(); peer; peer = peer.next){
+    if (!peer.handshake)
+      continue;
+    peers++;
     best = Math.max(best, peer.height, peer.bestHeight);
-  return {height: node.chain.height, synced: node.chain.synced, best,
-    tip_time: node.chain.tip.time, peers: node.pool.peers.size(),
+  }
+  return {height: node.chain.height, synced_tip: node.synced_tip, best,
+    tip_time: node.chain.tip.time, peers,
     mempool: node.mempool ? node.mempool.map.size : 0};
 }
 
@@ -105,11 +108,10 @@ function hashrate_text(hps){
 }
 
 function stats_text(stats){
-  // chain.synced alone is not enough: it is set as soon as the tip is
-  // younger than network.block.maxTipAge (30 days on lifmain), which is long
-  // before the last block. So the peers must also have no higher block.
+  // synced_tip: of the node (FullNode.synced_tip_update()). its also what
+  // decides if electrum is served.
   let status = 'Synced';
-  if (!stats.synced || stats.best>stats.height){
+  if (!stats.synced_tip){
     status = 'Syncing';
     if (stats.best>stats.height){
       status += ' '+Math.floor(100*stats.height/stats.best)+'% of '

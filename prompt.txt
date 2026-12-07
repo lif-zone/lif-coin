@@ -1724,3 +1724,44 @@ CLAUDE:
 - nodejs needs the current lif-kernel: node_modules/lif-kernel of lif-coin is
   2026.9.28, with the old lifnet API (no lifnet.set_opt, other listen).
 ---
+USER:
+lifnet enabled by default (--no-lifnet instead of --lifnet), also for
+bitcoin (topics bitcoin/electrum, bitcoin_test/electrum). Serve electrum
+only after the node is synced, for both coins: a new 'synced_tip' event
+(true/false) of our own, not bcoin's 'is synced', used by the UI and by
+electrum. Event driven. After its synced it may fall behind by 2 blocks at
+most, then electrum stops. No grace period without peers. Gate the websocket
+electrum too. Add --single to lif_node.js/btc_node.js: the node is probably
+the only one, so the "at least 1 peer" rule does not count.
+
+CLAUDE:
+lib/net/pool.js: peer_best_height_set(peer, height): the 4 places that set
+peer.bestHeight go through it; it emits 'peer height' on a change.
+lib/node/fullnode.js: node.synced_tip and the 'synced_tip' event, by
+synced_tip_update(), called on chain 'tip'/'full', pool 'peer open'/'peer
+close'/'peer height', and on open()/close(). On: opened, chain.synced, at
+least one peer after its handshake (not with the 'single' option), and no
+peer reports a higher block. Once on: up to SYNCED_TIP_BEHIND (2) blocks
+behind the highest block a peer reports.
+lib/node/http.js: electrum_gate(on), on the 'synced_tip' event: off closes
+the open electrum connections (this.electrum_conns) and withdraws the lifnet
+topic; on listens on it again. on_electrum() (websocket /electrum) answers
+503 while not synced_tip. electrum_lifnet(): topics for main and testnet.
+bin/lif_node.js, bin/btc_node.js: lifnet on by default, --no-lifnet,
+--single.
+browser/app.jsx: no --lifnet arg; the status line shows "Synced" by
+node.synced_tip.
+Sanity test (regtest node in memory, nodejs): without --single and without
+peers synced_tip is false and the websocket gets 503; with --single its
+true and the websocket opens; a peer 3 blocks ahead turns it off, closes the
+websocket and refuses a new one; level turns it on; 2 ahead keeps it on.
+Not tested: the lifnet side, the browser UI, a real network.
+---
+USER:
+Peer count: UI should show those finished handshake.
+
+CLAUDE:
+browser/app.jsx node_stats(): peers counts only the peers that finished
+their handshake (as node.synced_tip does), and best is taken from them.
+Browser check: the status line shows "Peers 3", the pool had 8.
+---

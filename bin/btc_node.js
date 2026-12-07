@@ -82,12 +82,16 @@ function usage(err){
   console.log('--address-test: mnemonic all all all all all all all all all all all all');
   console.log('--address-default: default donation address');
   console.log('--address-file FILE: json file: field: mine_address');
+  console.log('--no-lifnet: do not serve electrum on lifnet');
+  console.log('--single: this node is probably the only one on its network:');
+  console.log('  its synced also without a peer');
   process.exit(1);
 }
 export function get_node(){ return node; }
 export async function main(argv, opt){
   argv ||= process.argv;
   let i = 2;
+  let lifnet_on = true, single;
   for (; i<argv.length;){
     let a = argv[i++];
     if (a=='--address'){
@@ -104,13 +108,22 @@ export async function main(argv, opt){
       mine_address = test_address;
     else if (a=='--address-file')
       mine_address = JSON.parse(readFileSync(argv[i++], 'utf8')).mine_address;
+    else if (a=='--no-lifnet')
+      lifnet_on = false;
+    else if (a=='--single')
+      single = true;
     else
       return usage();
   }
   if (argv.length!=i)
     return usage();
   mine_address ||= default_address;
-  await start(opt);
+  await start({...opt, single});
+  // electrum on lifnet: served while the node is synced (node.synced_tip)
+  if (lifnet_on){
+    let {lifnet} = await import('lif-kernel/lifnet');
+    node.http.electrum_lifnet(lifnet);
+  }
 }
 if (!process.browser)
   main();
