@@ -1828,3 +1828,14 @@ close(): 2 -> 2 in the test (the 2nd tx came 11s after the 1st, so both were
 flushed). By the code, a tx that was not flushed yet (up to 10 seconds) is
 lost in that case.
 ---
+USER:
+drop the SIGTERM change, and remove the committed flush-on-close too
+
+CLAUDE:
+bin/lif_node.js, bin/btc_node.js: the uncommitted SIGTERM handling is
+dropped (git checkout).
+lib/mempool/mempool.js close(): the cache.flush() before the close is
+removed; close() is as in bcoin. The fix of the mempool that was dropped at
+start stays (the tip is saved with each entry).
+Test (regtest node on disk, restart): 1 tx -> 1, 2 txs -> 2.
+---
