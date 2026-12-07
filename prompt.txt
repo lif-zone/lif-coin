@@ -1797,3 +1797,14 @@ lib/protocol/policy.js: MEMPOOL_EXPIRY_TIME 72 hours -> 14 days (1209600
 seconds), as in bitcoin core. Its checked only when the mempool is over
 MEMPOOL_MAX_SIZE (100MB), so it changes little.
 ---
+USER:
+the explorer's mempool list shows a fee of 705,000 for the parent tx and 0
+for its child. check, tell me the problem, and make the two-line change.
+
+CLAUDE:
+Cause: /blockstream/mempool/recent and /blockstream/mempool called
+mempool.getCoinView(tx), which skips a mempool coin that is spent; the coin
+that a mempool tx spends from another mempool tx is marked spent by the tx
+itself, so the view had no coin and tx.getFee() returned 0 (value too).
+lib/node/http.js: both call getCoinView(tx, true) (also_spent).
+---
