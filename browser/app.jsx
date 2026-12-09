@@ -58,8 +58,38 @@ async function start_node(coin){
   con.log('Running');
   // electrum is served on lifnet by default
   let argv = ['node', coin+'_node.js'];
+  // the address the user set. none: the default donation address
+  let addr = localStorage.getItem(addr_key(coin));
+  if (addr)
+    argv.push('--address', addr);
+  mine_total_load(coin);
   await mod.main(argv, {logger: g_logger, createSocket: connect});
   node_ref = mod.get_node?.();
+}
+
+// Block building: the address that earns the share of this node, and the
+// all time counters. Kept in localStorage, per coin.
+const addr_key = coin=>'lif_coin_mine_address_'+coin;
+const total_key = coin=>'lif_coin_mine_total_'+coin;
+let mine_total_base, mine_total_saved;
+
+function mine_total_load(coin){
+  mine_total_saved = localStorage.getItem(total_key(coin));
+  mine_total_base = mine_total_saved ? JSON.parse(mine_total_saved)
+    : {offers: 0, wins: 0, earned: 0};
+}
+
+// all time: what was saved before this start, plus since this start (st)
+function mine_total_update(coin, st){
+  let b = mine_total_base;
+  let total = {offers: b.offers+st.offers, wins: b.wins+st.wins,
+    earned: b.earned+st.earned};
+  let s = JSON.stringify(total);
+  if (s!=mine_total_saved){
+    localStorage.setItem(total_key(coin), s);
+    mine_total_saved = s;
+  }
+  return total;
 }
 
 // High level stats of the running node. undefined until the node is up.
@@ -78,7 +108,10 @@ function node_stats(){
   }
   return {height: node.chain.height, synced_tip: node.synced_tip, best,
     tip_time: node.chain.tip.time, peers,
-    mempool: node.mempool ? node.mempool.map.size : 0};
+    mempool: node.mempool ? node.mempool.map.size : 0,
+    electrum: node.http.electrum_stats_get(),
+    mine: {...node.http.mine_stats,
+      address: node.http.mine_address_get()}};
 }
 
 let num = n=>n.toLocaleString('en-US');
@@ -122,6 +155,29 @@ function stats_text(stats){
     +' ('+duration_text(Date.now()/1000-stats.tip_time)+' ago)'
     +' | '+status+' | Peers '+stats.peers+' | Mempool '
     +num(stats.mempool)+' TX'+(stats.mempool==1 ? '' : 's');
+}
+
+let plural = (n, name)=>num(n)+' '+name+(n==1 ? '' : 's');
+
+function electrum_text(st){
+  if (!st.online)
+    return 'Electrum server: offline';
+  return 'Electrum server: '+plural(st.conns, 'connection')+' | '
+    +plural(st.subs, 'subscription')+' | '
+    +plural(st.requests, 'request')+' served';
+}
+
+// an amount in satoshi: '12.5 LIF'
+function coins_text(sat, coin){
+  return Number((sat/1e8).toFixed(8))+' '+(coin=='btc' ? 'BTC' : 'LIF');
+}
+
+// st: since this start, total: all time
+function mine_text(st, total, coin){
+  return 'Block building: '+plural(st.offers, 'offer')+' given | '
+    +plural(st.wins, 'block')+' won | Earned '+coins_text(st.earned, coin)
+    +' (all time: '+plural(total.wins, 'block')+', '
+    +coins_text(total.earned, coin)+')';
 }
 
 // More stats of the running node, for the Options screen: [[name, value]]
@@ -184,6 +240,82 @@ async function rpc_exec(cmd_text){
   return await node_ref.rpc.execute({method, params});
 }
 
+let link_style = {marginRight: 20};
+const Links = ()=><div style={{margin: '10px 0'}}>
+  <a href="https://wallet.pub.site/?mine" target="_blank" rel="noopener"
+    style={link_style}>Mine coins</a>
+  <a href="https://wallet.pub.site" target="_blank" rel="noopener"
+    style={link_style}>Bright Wallet</a>
+  <a href="https://bluewallet.pub.site" target="_blank" rel="noopener"
+    style={link_style}>BlueWallet</a>
+</div>;
+
+// A popup over 90% of the screen: how to get an address of your own, and
+// where to enter it. Closed by the X, or by a click outside the box.
+// on_save(address): throws on an address that is not valid.
+const AddressPopup = ({coin, address, on_save, on_close})=>{
+  let [val, setVal] = useState(address||'');
+  let [err, setErr] = useState('');
+  let name = coin=='btc' ? 'Bitcoin' : 'Lifcoin';
+  let prefix = coin=='btc' ? 'bc1' : 'lif1';
+  let submit = e=>{
+    e.preventDefault();
+    try {
+      on_save(val.trim());
+    } catch(e){
+      setErr(''+(e.message||e));
+    }
+  };
+  return (<div onClick={on_close} style={{position: 'fixed', top: 0,
+    left: 0, width: '100vw', height: '100vh', zIndex: 10,
+    background: 'rgba(0, 0, 0, 0.5)'}}>
+    <div onClick={e=>e.stopPropagation()} style={{position: 'relative',
+      width: '90vw', height: '90vh', margin: '5vh auto', padding: 30,
+      boxSizing: 'border-box', overflow: 'auto', background: '#fff',
+      color: '#000', border: '1px solid #999', fontSize: '1.2em'}}>
+      <button onClick={on_close} title="Close" style={{position: 'absolute',
+        top: 10, right: 10, fontSize: '1.2em'}}>X</button>
+      <h2>Your own {name} address</h2>
+      <p>This node builds blocks for miners. When a miner wins a block, 10%
+        of the block reward is paid to the address of this node. Enter an
+        address of your own, to earn it.</p>
+      <ol style={{lineHeight: 2}}>
+        <li><a href="https://wallet.pub.site" target="_blank"
+          rel="noopener"><button type="button">Open Bright Wallet</button>
+          </a></li>
+        <li>Create a {name} wallet there.</li>
+        <li>Click <b>Receive</b>, and then <b>Copy</b> on the address.</li>
+        <li>Paste the address here, and click <b>Save</b>.</li>
+      </ol>
+      <form onSubmit={submit}>
+        <input type="text" value={val} autoFocus
+          onChange={e=>setVal(e.target.value)}
+          placeholder={prefix+'...'}
+          style={{width: '100%', boxSizing: 'border-box', padding: 12,
+            fontFamily: 'monospace', fontSize: '1.3em'}} />
+        {err && <div style={{color: 'red', marginTop: 10}}>{err}</div>}
+        <button type="submit" style={{marginTop: 20, fontSize: '1.2em',
+          padding: '6px 20px'}}>Save</button>
+      </form>
+    </div>
+  </div>);
+};
+
+// The lines of the running node: chain, electrum server, block building
+const Stats = ({stats, coin, on_address})=>{
+  let total = mine_total_update(coin, stats.mine);
+  let own = localStorage.getItem(addr_key(coin));
+  return (<div style={{margin: '10px 0', lineHeight: 1.6}}>
+    <div>{stats_text(stats)}</div>
+    <div>{electrum_text(stats.electrum)}</div>
+    <div>{mine_text(stats.mine, total, coin)}</div>
+    <div>Earning address: {stats.mine.address}{own ? '' : ' (default)'}
+      <button onClick={on_address} style={{marginLeft: 10}}>
+        {own ? 'Edit' : 'Get your own address'}</button>
+    </div>
+  </div>);
+};
+
 // App
 const App = ()=>{
   let [coin, setCoin] = useState(url_coin);
@@ -193,15 +325,15 @@ const App = ()=>{
   let [rpcCmd, setRpcCmd] = useState('');
   let [rpcResult, setRpcResult] = useState('');
   let logRef = useRef(null);
-  let [stats, setStats] = useState('');
+  let [stats, setStats] = useState(null);
+  let [addrPopup, setAddrPopup] = useState(false);
 
   // node stats, once a second while running
   useEffect(()=>{
     if (!running)
       return;
     let iv = setInterval(()=>{
-      let st = node_stats();
-      setStats(st ? stats_text(st) : '');
+      setStats(node_stats()||null);
     }, 1000);
     return ()=>clearInterval(iv);
   }, [running]);
@@ -314,11 +446,19 @@ const App = ()=>{
     }
   }, [rpcCmd]);
 
+  // throws on an address that is not valid
+  let address_save = useCallback(addr=>{
+    node_ref.http.mine_address_set(addr);
+    localStorage.setItem(addr_key(coin), addr);
+    setStats(node_stats()||null);
+    setAddrPopup(false);
+  }, [coin]);
+
   if (screen=='options')
     return (<div style={{padding: 20, fontFamily: 'monospace'}}>
       <h2>Options</h2>
       <button onClick={go_back}>&larr; Back</button>
-      {stats && <div style={{marginTop: 20}}>{stats}</div>}
+      {stats && <div style={{marginTop: 20}}>{stats_text(stats)}</div>}
       {info && <table style={{marginTop: 10}}><tbody>
         {info.map(([name, val])=><tr key={name}>
           <td style={{paddingRight: 20}}>{name}</td><td>{val}</td>
@@ -350,6 +490,7 @@ const App = ()=>{
       <img src="/.lif/npm/lif-kernel/lif.svg" style={{height: '1.2em',
         verticalAlign: 'middle', marginRight: 8}} />
       Lifcoin, the browser full node</h1>
+    <Links />
     <div style={{margin: '10px 0'}}>
       <label style={{marginRight: 20, cursor: 'pointer'}}>
         <input type="radio" name="coin" value="lif"
@@ -372,7 +513,11 @@ const App = ()=>{
       {running && <button onClick={go_options}
         style={{marginLeft: 10}}>Options</button>}
     </div>
-    {running && stats && <div style={{margin: '10px 0'}}>{stats}</div>}
+    {running && stats && <Stats stats={stats} coin={coin}
+      on_address={()=>setAddrPopup(true)} />}
+    {addrPopup && <AddressPopup coin={coin}
+      address={localStorage.getItem(addr_key(coin))}
+      on_save={address_save} on_close={()=>setAddrPopup(false)} />}
     <textarea ref={logRef} readOnly value={logText}
       style={{
         width: '100%', height: '70vh', fontFamily: 'monospace',

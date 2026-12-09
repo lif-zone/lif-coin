@@ -104,7 +104,7 @@ export async function main(argv, opt){
       let addr = new Address(address);
       if (!addr)
         exit('invalid addr');
-      mine_address = addr.address;
+      mine_address = address;
     } else if (a=='--address-default')
       mine_address = default_address;
     else if (a=='--address-test')

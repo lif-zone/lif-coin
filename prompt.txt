@@ -1865,3 +1865,35 @@ CLAUDE:
 README.md: added the five linked points under "In the browser, by URL",
 after the existing paragraph.
 ---
+USER:
+Add to the lif-coin webapp links (new window): Mine coins
+(wallet.pub.site/?mine), Bright Wallet (wallet.pub.site), BlueWallet
+(bluewallet.pub.site). A line for the Electrum server: number of connections
+(or 'offline'), current subscriptions, served requests. A line for the Block
+building service: offers given, winners, coins earned by the node, and the
+address, editable, validated to start with lif1 (bc1 for bitcoin), stored in
+localStorage, with a "Get your own address" button when not set.
+Counters since the tab start (memory); earned also 'since forever' in
+localStorage, per coin. The button opens a popup of 90% of the screen with
+instructions, a button to open wallet.pub.site, a large entry box, an X and
+close on a click outside. No address set: keep earning to the default.
+
+CLAUDE:
+lib/node/http.js: electrum_stats {requests, subs} and electrum_stats_get()
+(online, conns); every electrum method call is counted, subscriptions are
+counted per connection and dropped on close. mine_stats {offers, wins,
+earned}: offers in mine_attempt_get(), wins and earned (coinbase minus the
+reward of the miner) in mine_submit_header(). mine_address_get(),
+mine_address_set() (prefix of the network, valid address).
+browser/app.jsx: Links row; Stats (chain line, Electrum server line, Block
+building line, Earning address with Edit / Get your own address);
+AddressPopup; the address (lif_coin_mine_address_COIN) is passed as
+--address at start; all time counters in lif_coin_mine_total_COIN.
+bin/lif_node.js, bin/btc_node.js: --address set mine_address to
+addr.address, which is undefined, so the default address was used. Now it
+sets the address given.
+Tested: regtest node in nodejs (counters, 2 blocks won, address set and
+rejected). In the browser (Lifcoin): links, the lines, the popup (size,
+close by X and by a click outside, bad addresses, save, edit), and the saved
+address used after a reload.
+---
