@@ -332,7 +332,7 @@ const Stats = ({stats, info, coin, running, busy, on_address})=>{
     <div>Earning address: {address}
       <button onClick={on_address} disabled={busy}
         style={{marginLeft: 10}}>
-        {own ? 'Edit' : 'Get your own address'}</button>
+        {own ? 'Edit' : 'Set your own address'}</button>
     </div>
     {info && <div>
       {info.map(([name, val])=>name+' '+val).join(' | ')}</div>}
