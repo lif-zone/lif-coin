@@ -1932,3 +1932,13 @@ gone. The address can be saved while stopped: address_check() validates it
 (prefix, Address.fromString) and its used at the next start.
 Tested in the browser (Lifcoin).
 ---
+USER:
+Add to the Start/Stop button a Play/Stop emoji as in lif-wallet, and rename
+to [Play icon] Start Lifcoin Full Node (or Start Bitcoin Full Node if
+bitcoin is selected).
+
+CLAUDE:
+browser/app.jsx: the button reads '▶ Start Lifcoin Full Node' /
+'▶ Start Bitcoin Full Node', and '⏹ Stop Lifcoin Full Node' /
+'⏹ Stop Bitcoin Full Node' while running (the icons of lif-wallet).
+---

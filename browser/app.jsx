@@ -581,9 +581,11 @@ const App = ()=>{
         {' '}Bitcoin
       </label>
       {running
-        ? <><button onClick={do_stop} disabled={busy}>Stop</button>
+        ? <><button onClick={do_stop} disabled={busy}>
+            ⏹ Stop {coin=='btc' ? 'Bitcoin' : 'Lifcoin'} Full Node</button>
           <span style={{marginLeft: 10, color: 'green'}}>Running...</span></>
-        : <button onClick={()=>do_start(coin)} disabled={busy}>Start</button>}
+        : <button onClick={()=>do_start(coin)} disabled={busy}>
+          ▶ Start {coin=='btc' ? 'Bitcoin' : 'Lifcoin'} Full Node</button>}
     </div>
     <Stats stats={stats} info={info} coin={coin} running={running}
       busy={busy} on_address={()=>setAddrPopup(true)} />
