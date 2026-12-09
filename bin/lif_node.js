@@ -37,6 +37,9 @@ async function wait_for_sync_full(){
 }
 let node;
 async function start(opt={}){
+  // the network is global (the pow hash, consensus constants): another
+  // coin may have run before in this process (the browser page)
+  Network.set('lifmain');
   console.log(`Mining address: ${mine_address}`);
   node = new FullNode({
     network: 'lifmain', // 'main' for BTC
@@ -91,10 +94,18 @@ function usage(err){
   process.exit(1);
 }
 export function get_node(){ return node; }
+// Stops the node. main() can be called again after it, also of the other
+// coin (bin/lif_node.js, bin/btc_node.js): one node at a time.
+export async function stop(){
+  let _node = node;
+  node = null;
+  await _node.close();
+}
 export async function main(argv, opt){
   argv ||= process.argv;
   let i = 2;
   let lifnet_on = true, single;
+  mine_address = null;
   for (; i<argv.length;){
     let a = argv[i++];
     if (a=='--address'){

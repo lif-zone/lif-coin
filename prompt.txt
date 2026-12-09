@@ -1897,3 +1897,19 @@ rejected). In the browser (Lifcoin): links, the lines, the popup (size,
 close by X and by a click outside, bad addresses, save, edit), and the saved
 address used after a reload.
 ---
+USER:
+I would like to be able to stop a running server, and to switch between LIF
+and BTC without reloading the whole page. Write it and run the sequence;
+lif_node.js and btc_node.js must still run as nodejs standalone apps.
+
+CLAUDE:
+bin/lif_node.js, bin/btc_node.js: start() calls Network.set() of its coin
+(the network is global: pow hash, consensus constants); new export stop()
+(closes the node, main() can be called again); main() resets mine_address.
+browser/app.jsx: stop_node(); Stop closes the node with no reload; choosing
+the other coin while running stops the node and starts the other one;
+'busy' state disables Start/Stop while a start or stop is on its way.
+Tested in the browser: Lifcoin, stop, Bitcoin, switch to Lifcoin (synced,
+electrum served again), switch to Bitcoin (blocks advance), stop, Lifcoin,
+stop. Nodejs: both commands load and print usage; a full run was not done.
+---

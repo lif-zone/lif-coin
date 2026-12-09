@@ -40,6 +40,7 @@ window.onunhandledrejection = function(event){
 
 // Node
 let node_ref = null;
+let node_mod = null;
 
 async function start_node(coin){
   con.log('Loading...');
@@ -63,8 +64,17 @@ async function start_node(coin){
   if (addr)
     argv.push('--address', addr);
   mine_total_load(coin);
+  node_mod = mod;
   await mod.main(argv, {logger: g_logger, createSocket: connect});
   node_ref = mod.get_node?.();
+}
+
+// Stops the running node. Another one can be started after it, of any coin.
+async function stop_node(){
+  let mod = node_mod;
+  node_ref = node_mod = null;
+  await mod.stop();
+  con.log('Stopped');
 }
 
 // Block building: the address that earns the share of this node, and the
@@ -320,6 +330,8 @@ const Stats = ({stats, coin, on_address})=>{
 const App = ()=>{
   let [coin, setCoin] = useState(url_coin);
   let [running, setRunning] = useState(false);
+  // a start or a stop is on its way
+  let [busy, setBusy] = useState(false);
   let [screen, setScreen] = useState(url_screen);
   let [logText, setLogText] = useState('');
   let [rpcCmd, setRpcCmd] = useState('');
@@ -396,8 +408,9 @@ const App = ()=>{
   }, []);
 
   let do_start = useCallback(async(c)=>{
-    if (running)
+    if (running || busy)
       return;
+    setBusy(true);
     setRunning(true);
     set_url('/'+c+'?start', true);
     try {
@@ -406,19 +419,49 @@ const App = ()=>{
       con.error(e);
       setRunning(false);
     }
-  }, [running]);
+    setBusy(false);
+  }, [running, busy]);
 
-  let do_stop = useCallback(()=>{
-    location.href = '/'+coin;
-  }, [coin]);
+  // stops the node, with no reload of the page
+  let do_stop = useCallback(async()=>{
+    if (!running || busy)
+      return;
+    setBusy(true);
+    try {
+      await stop_node();
+    } catch(e){
+      con.error('stop failed: '+e);
+    }
+    setStats(null);
+    setAddrPopup(false);
+    setRunning(false);
+    set_url('/'+coin, true);
+    setBusy(false);
+  }, [running, busy, coin]);
 
-  let select_coin = useCallback((c)=>{
-    setCoin(c);
-    if (running)
-      location.href = '/'+c;
-    else
+  // running: stops the node of the other coin, and starts this one
+  let select_coin = useCallback(async(c)=>{
+    if (busy || c==coin)
+      return;
+    if (!running){
+      setCoin(c);
       set_url('/'+c);
-  }, [running, coin]);
+      return;
+    }
+    setBusy(true);
+    try {
+      await stop_node();
+      setStats(null);
+      setAddrPopup(false);
+      setCoin(c);
+      set_url('/'+c+'?start', true);
+      await start_node(c);
+    } catch(e){
+      con.error(e);
+      setRunning(false);
+    }
+    setBusy(false);
+  }, [running, busy, coin]);
 
   let go_options = useCallback(()=>{
     setScreen('options');
@@ -507,9 +550,9 @@ const App = ()=>{
     </div>
     <div style={{margin: '10px 0'}}>
       {running
-        ? <><button onClick={do_stop}>Stop</button>
+        ? <><button onClick={do_stop} disabled={busy}>Stop</button>
           <span style={{marginLeft: 10, color: 'green'}}>Running...</span></>
-        : <button onClick={()=>do_start(coin)}>Start</button>}
+        : <button onClick={()=>do_start(coin)} disabled={busy}>Start</button>}
       {running && <button onClick={go_options}
         style={{marginLeft: 10}}>Options</button>}
     </div>
