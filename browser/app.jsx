@@ -83,10 +83,14 @@ const addr_key = coin=>'lif_coin_mine_address_'+coin;
 const total_key = coin=>'lif_coin_mine_total_'+coin;
 let mine_total_base, mine_total_saved;
 
+function mine_total_read(coin){
+  let s = localStorage.getItem(total_key(coin));
+  return s ? JSON.parse(s) : {offers: 0, wins: 0, earned: 0};
+}
+
 function mine_total_load(coin){
   mine_total_saved = localStorage.getItem(total_key(coin));
-  mine_total_base = mine_total_saved ? JSON.parse(mine_total_saved)
-    : {offers: 0, wins: 0, earned: 0};
+  mine_total_base = mine_total_read(coin);
 }
 
 // all time: what was saved before this start, plus since this start (st)
@@ -262,16 +266,16 @@ const Links = ()=><div style={{margin: '10px 0'}}>
 
 // A popup over 90% of the screen: how to get an address of your own, and
 // where to enter it. Closed by the X, or by a click outside the box.
-// on_save(address): throws on an address that is not valid.
+// async on_save(address): throws on an address that is not valid.
 const AddressPopup = ({coin, address, on_save, on_close})=>{
   let [val, setVal] = useState(address||'');
   let [err, setErr] = useState('');
   let name = coin=='btc' ? 'Bitcoin' : 'Lifcoin';
   let prefix = coin=='btc' ? 'bc1' : 'lif1';
-  let submit = e=>{
+  let submit = async e=>{
     e.preventDefault();
     try {
-      on_save(val.trim());
+      await on_save(val.trim());
     } catch(e){
       setErr(''+(e.message||e));
     }
@@ -311,20 +315,43 @@ const AddressPopup = ({coin, address, on_save, on_close})=>{
   </div>);
 };
 
-// The lines of the running node: chain, electrum server, block building
-const Stats = ({stats, coin, on_address})=>{
-  let total = mine_total_update(coin, stats.mine);
+// The lines of the node: chain, electrum server, block building, earning
+// address, and more stats (info). Shown also while the node is stopped
+// (stats is null), so the address can be set before a start.
+const Stats = ({stats, info, coin, running, busy, on_address})=>{
   let own = localStorage.getItem(addr_key(coin));
+  let mine = stats ? stats.mine : {offers: 0, wins: 0, earned: 0};
+  let total = stats ? mine_total_update(coin, mine) : mine_total_read(coin);
+  let address = stats ? mine.address+(own ? '' : ' (default)')
+    : own||'the default donation address';
   return (<div style={{margin: '10px 0', lineHeight: 1.6}}>
-    <div>{stats_text(stats)}</div>
-    <div>{electrum_text(stats.electrum)}</div>
-    <div>{mine_text(stats.mine, total, coin)}</div>
-    <div>Earning address: {stats.mine.address}{own ? '' : ' (default)'}
-      <button onClick={on_address} style={{marginLeft: 10}}>
+    <div>{stats ? stats_text(stats)
+      : running ? 'Node: starting...' : 'Node: stopped'}</div>
+    <div>{electrum_text(stats ? stats.electrum : {online: false})}</div>
+    <div>{mine_text(mine, total, coin)}</div>
+    <div>Earning address: {address}
+      <button onClick={on_address} disabled={busy}
+        style={{marginLeft: 10}}>
         {own ? 'Edit' : 'Get your own address'}</button>
     </div>
+    {info && <div>
+      {info.map(([name, val])=>name+' '+val).join(' | ')}</div>}
   </div>);
 };
+
+// throws on an address that is not valid. Used while no node runs: a
+// running node checks it by itself (mine_address_set()).
+async function address_check(coin, addr){
+  let prefix = coin=='btc' ? 'bc1' : 'lif1';
+  if (!addr.startsWith(prefix))
+    throw Error('the address must start with '+prefix);
+  let {default: Address} = await import('../lib/primitives/address.js');
+  try {
+    Address.fromString(addr, coin=='btc' ? 'main' : 'lifmain');
+  } catch(e){
+    throw Error('not a valid address');
+  }
+}
 
 // App
 const App = ()=>{
@@ -350,11 +377,13 @@ const App = ()=>{
     return ()=>clearInterval(iv);
   }, [running]);
 
-  // more stats, in the Options screen
+  // more stats, every 2 seconds while running
   let [info, setInfo] = useState(null);
   useEffect(()=>{
-    if (!running || screen!='options')
+    if (!running){
+      setInfo(null);
       return;
+    }
     let update = async()=>{
       try {
         setInfo(await node_info());
@@ -365,7 +394,7 @@ const App = ()=>{
     update();
     let iv = setInterval(update, 2000);
     return ()=>clearInterval(iv);
-  }, [running, screen]);
+  }, [running]);
 
   // sync log_lines to state
   useEffect(()=>{
@@ -489,9 +518,13 @@ const App = ()=>{
     }
   }, [rpcCmd]);
 
-  // throws on an address that is not valid
-  let address_save = useCallback(addr=>{
-    node_ref.http.mine_address_set(addr);
+  // throws on an address that is not valid. no node running: its used at
+  // the next start.
+  let address_save = useCallback(async addr=>{
+    if (node_ref)
+      node_ref.http.mine_address_set(addr);
+    else
+      await address_check(coin, addr);
     localStorage.setItem(addr_key(coin), addr);
     setStats(node_stats()||null);
     setAddrPopup(false);
@@ -541,23 +574,23 @@ const App = ()=>{
           onChange={()=>select_coin('lif')} />
         {' '}Lifcoin
       </label>
-      <label style={{cursor: 'pointer'}}>
+      <label style={{marginRight: 20, cursor: 'pointer'}}>
         <input type="radio" name="coin" value="btc"
           checked={coin=='btc'}
           onChange={()=>select_coin('btc')} />
         {' '}Bitcoin
       </label>
-    </div>
-    <div style={{margin: '10px 0'}}>
       {running
         ? <><button onClick={do_stop} disabled={busy}>Stop</button>
           <span style={{marginLeft: 10, color: 'green'}}>Running...</span></>
         : <button onClick={()=>do_start(coin)} disabled={busy}>Start</button>}
-      {running && <button onClick={go_options}
-        style={{marginLeft: 10}}>Options</button>}
     </div>
-    {running && stats && <Stats stats={stats} coin={coin}
-      on_address={()=>setAddrPopup(true)} />}
+    <Stats stats={stats} info={info} coin={coin} running={running}
+      busy={busy} on_address={()=>setAddrPopup(true)} />
+    <div style={{margin: '10px 0'}}>
+      <button onClick={go_options} disabled={!stats}>
+        Run RPC commands</button>
+    </div>
     {addrPopup && <AddressPopup coin={coin}
       address={localStorage.getItem(addr_key(coin))}
       on_save={address_save} on_close={()=>setAddrPopup(false)} />}

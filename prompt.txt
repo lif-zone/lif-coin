@@ -1913,3 +1913,22 @@ Tested in the browser: Lifcoin, stop, Bitcoin, switch to Lifcoin (synced,
 electrum served again), switch to Bitcoin (blocks advance), stop, Lifcoin,
 stop. Nodejs: both commands load and print usage; a full run was not done.
 ---
+USER:
+Put the Start button at the end of the line of the Lifcoin/Bitcoin radio
+boxes. Always show the stats lines, also when stopped (allows setting the
+address when stopped). The options stats - add another line with those
+stats. The "Run RPC commands" button should appear at the bottom of the
+stats, disabled as long as the FullNode is not started.
+
+CLAUDE:
+browser/app.jsx: Start/Stop moved to the end of the coin line. Stats is
+always shown: stopped shows 'Node: stopped', 'Electrum server: offline', the
+all time block building numbers from localStorage, and the saved address (or
+'the default donation address'). New line with the Options stats (network,
+version, uptime, difficulty, hashrate, mempool size, min fee), polled every
+2 seconds while running. 'Run RPC commands' button under the stats (opens
+the Options screen), disabled until the node is up; the Options button is
+gone. The address can be saved while stopped: address_check() validates it
+(prefix, Address.fromString) and its used at the next start.
+Tested in the browser (Lifcoin).
+---
