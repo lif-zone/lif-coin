@@ -194,7 +194,7 @@ function mine_text(st, total, coin){
     +coins_text(total.earned, coin)+')';
 }
 
-// More stats of the running node, for the Options screen: [[name, value]]
+// More stats of the running node: [[name, value]]
 async function node_info(){
   let node = node_ref;
   if (!node?.rpc || !node.chain?.tip)
@@ -532,14 +532,8 @@ const App = ()=>{
 
   if (screen=='options')
     return (<div style={{padding: 20, fontFamily: 'monospace'}}>
-      <h2>Options</h2>
+      <h2>Run RPC Commands</h2>
       <button onClick={go_back}>&larr; Back</button>
-      {stats && <div style={{marginTop: 20}}>{stats_text(stats)}</div>}
-      {info && <table style={{marginTop: 10}}><tbody>
-        {info.map(([name, val])=><tr key={name}>
-          <td style={{paddingRight: 20}}>{name}</td><td>{val}</td>
-        </tr>)}
-      </tbody></table>}
       <div style={{marginTop: 20}}>
         <form onSubmit={do_rpc}>
           <input type="text" value={rpcCmd}

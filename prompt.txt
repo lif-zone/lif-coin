@@ -1942,3 +1942,12 @@ browser/app.jsx: the button reads '▶ Start Lifcoin Full Node' /
 '▶ Start Bitcoin Full Node', and '⏹ Stop Lifcoin Full Node' /
 '⏹ Stop Bitcoin Full Node' while running (the icons of lif-wallet).
 ---
+USER:
+In Run RPC Commands screen - the title needs to be Run RPC Commands, not
+Options, and all the stats there should be removed.
+
+CLAUDE:
+browser/app.jsx: the screen's title is 'Run RPC Commands'; the stats line
+and the stats table were removed from it (Back, the RPC box and its result
+remain).
+---
