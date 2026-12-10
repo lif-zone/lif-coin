@@ -258,6 +258,8 @@ let link_style = {marginRight: 20};
 const Links = ()=><div style={{margin: '10px 0'}}>
   <a href="https://wallet.pub.site/?mine" target="_blank" rel="noopener"
     style={link_style}>Mine coins</a>
+  <a href="https://explorer.pub.site" target="_blank" rel="noopener"
+    style={link_style}>Block Explorer</a>
   <a href="https://wallet.pub.site" target="_blank" rel="noopener"
     style={link_style}>Bright Wallet</a>
   <a href="https://bluewallet.pub.site" target="_blank" rel="noopener"
