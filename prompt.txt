@@ -1999,3 +1999,18 @@ CLAUDE:
   special chars, missing key); not published when not synced without the
   flag; the 15 blockstream uris still the same.
 ---
+USER:
+/blockstream/tx/<txid> answers 500 "Cannot set properties of undefined
+(setting 'lif_kv')": handle it after the lifnet commits.
+
+CLAUDE:
+Not specific to the genesis coinbase: every /blockstream/tx (and
+/blockstream/block/:block/txs/:txi) failed on a node without the lif_kv
+index (a bitcoin node, or lif_kv_idx off). lif_kv_tx_get() returned
+{confirmed: undefined, unconfirmed: undefined} there, and blockstream_tx()
+used its keys as output numbers.
+lib/node/fullnode.js: lif_kv_tx_get() returns nothing when there is no
+lif_kv index. Its four callers already handle that.
+Tested (nodejs, in memory): /blockstream/tx of the genesis coinbase and
+/block/<hash>/txs/0 answer 200 without the index, and still 200 with it.
+---
