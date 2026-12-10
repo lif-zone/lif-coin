@@ -85,7 +85,8 @@ function usage(err){
   console.log('--address-test: mnemonic all all all all all all all all all all all all');
   console.log('--address-default: default donation address');
   console.log('--address-file FILE: json file: field: mine_address');
-  console.log('--no-lifnet: do not serve electrum on lifnet');
+  console.log('--no-lifnet: do not serve the node on lifnet');
+  console.log('--publish-no-sync: serve on lifnet also when not synced');
   console.log('--single: this node is probably the only one on its network:');
   console.log('  its synced also without a peer');
   process.exit(1);
@@ -101,7 +102,7 @@ export async function stop(){
 export async function main(argv, opt){
   argv ||= process.argv;
   let i = 2;
-  let lifnet_on = true, single;
+  let lifnet_on = true, single, publish_no_sync;
   mine_address = null;
   for (; i<argv.length;){
     let a = argv[i++];
@@ -123,17 +124,20 @@ export async function main(argv, opt){
       lifnet_on = false;
     else if (a=='--single')
       single = true;
+    else if (a=='--publish-no-sync')
+      publish_no_sync = true;
     else
       return usage();
   }
   if (argv.length!=i)
     return usage();
   mine_address ||= default_address;
-  await start({...opt, single});
-  // electrum on lifnet: served while the node is synced (node.synced_tip)
+  await start({...opt, single, publish_no_sync});
+  // on lifnet: electrum, blockstream and lif_kv, served while the node is
+  // synced (node.synced_tip), or always with --publish-no-sync
   if (lifnet_on){
     let {lifnet} = await import('lif-kernel/lifnet');
-    node.http.electrum_lifnet(lifnet);
+    node.http.lifnet_serve(lifnet);
   }
 }
 if (!process.browser)

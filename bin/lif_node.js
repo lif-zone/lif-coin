@@ -136,8 +136,8 @@ export async function main(argv, opt){
     return usage();
   mine_address ||= default_address;
   await start({...opt, single, publish_no_sync});
-  // on lifnet: electrum and blockstream, served while the node is synced
-  // (node.synced_tip), or always with --publish-no-sync
+  // on lifnet: electrum, blockstream and lif_kv, served while the node is
+  // synced (node.synced_tip), or always with --publish-no-sync
   if (lifnet_on){
     let {lifnet} = await import('lif-kernel/lifnet');
     node.http.lifnet_serve(lifnet);
