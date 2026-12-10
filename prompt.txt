@@ -1951,3 +1951,51 @@ browser/app.jsx: the screen's title is 'Run RPC Commands'; the stats line
 and the stats table were removed from it (Back, the RPC box and its result
 remain).
 ---
+USER:
+Native blockstream on lifnet in lif-coin (lib/node/http.js), like the native
+lifnet electrum: today lif-explorer -> server_lib.js /.lif.net/blockstream ->
+lifnet topic lifcoin/blockstream -> lifcoin_s.js -> the node's http.
+Same flag as electrum (on by default, --no-lifnet), same topic and contract.
+Published only when synced; new flag --publish-no-sync publishes the services
+that need sync anyway (affects electrum too). lif_kv: later, separate commit.
+
+CLAUDE:
+- lib/node/http.js:
+  - the 17 /blockstream routes are registered with bs_get(), which also keeps
+    them in this.blockstream_routes (bweb Route). In the browser the web
+    server is a stub (get() does nothing), so the routes did not exist there.
+  - blockstream_req(uri): answers a blockstream GET without the web server:
+    {status, body, headers}, same as the http answer (also errors and 404).
+  - blockstream_gate(on): lifnet.listen() on lifcoin/blockstream (lifmain),
+    lifcoin_test/blockstream (liftest), bitcoin/blockstream (main),
+    bitcoin_test/blockstream (testnet); params {uri}, as lifcoin_s.js.
+  - electrum_lifnet() renamed lifnet_serve(): sets up electrum and
+    blockstream. sync_on(): node.publish_no_sync || node.synced_tip.
+    sync_gate(): electrum_gate() + blockstream_gate(), on 'synced_tip'.
+    on_electrum() (websocket) and electrum_stats_get() use sync_on().
+- lib/node/fullnode.js: node option publish_no_sync.
+- bin/lif_node.js, bin/btc_node.js: --publish-no-sync; call lifnet_serve().
+- Tested on a private no-peer lifnet router: 15 uris give the same status,
+  body and content-type by lifnet and by http (nodejs); not published when
+  not synced without the flag; the browser node answers them too.
+---
+USER:
+lif_kv on lifnet from the node itself, as blockstream: separate commit.
+Published only upon sync (--publish-no-sync to override).
+
+CLAUDE:
+- lib/node/http.js:
+  - lif_kv_gate(on): lifnet.listen() on <net>/lif_kv (lifcoin/lif_kv on
+    lifmain), only on a node that has the lif_kv index. params {key}, result
+    {status, body, headers} of GET /lif_kv?key=, as lifcoin_s.js.
+  - lifnet_call_gate(on, name, topic, fn): the publish/withdraw of a one
+    call lifnet service; used by blockstream_gate() and lif_kv_gate().
+  - blockstream_routes -> lifnet_routes (also holds /lif_kv), bs_get() ->
+    lifnet_get(), blockstream_req(uri) -> route_req(url) with the full path.
+  - sync_gate() also calls lif_kv_gate().
+- bin/lif_node.js, bin/btc_node.js: comment.
+- Tested on a private no-peer lifnet router (nodejs): lif_kv by lifnet gives
+  the same status, body and content-type as http (key not found, key with
+  special chars, missing key); not published when not synced without the
+  flag; the 15 blockstream uris still the same.
+---
