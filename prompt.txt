@@ -2014,3 +2014,10 @@ lif_kv index. Its four callers already handle that.
 Tested (nodejs, in memory): /blockstream/tx of the genesis coinbase and
 /block/<hash>/txs/0 answer 200 without the index, and still 200 with it.
 ---
+USER:
+In what places WHOIS should be added? [...] do 1, 2, 3, 4, 6.
+
+CLAUDE:
+browser/app.jsx Links: a Whois link (https://whois.pub.site) after Block
+Explorer. README.md "In the browser, by URL": a Whois point.
+---

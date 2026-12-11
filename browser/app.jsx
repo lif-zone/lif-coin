@@ -260,6 +260,8 @@ const Links = ()=><div style={{margin: '10px 0'}}>
     style={link_style}>Mine coins</a>
   <a href="https://explorer.pub.site" target="_blank" rel="noopener"
     style={link_style}>Block Explorer</a>
+  <a href="https://whois.pub.site" target="_blank" rel="noopener"
+    style={link_style}>WHOIS</a>
   <a href="https://wallet.pub.site" target="_blank" rel="noopener"
     style={link_style}>Bright Wallet</a>
   <a href="https://bluewallet.pub.site" target="_blank" rel="noopener"

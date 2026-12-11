@@ -33,6 +33,8 @@ Open [fullnode.pub.site](https://fullnode.pub.site), choose **Lifcoin** or
   your browser
 - [Bright Wallet](https://wallet.pub.site): Open Bright Wallet in your browser
 - [BlueWallet](https://bluewallet.pub.site): Open BlueWallet in your browser
+- [WHOIS](https://whois.pub.site): See who holds a domain name, or get a
+  free one
 
 ### In the browser, from your own machine
 
