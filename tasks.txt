@@ -357,6 +357,8 @@ Post release:
   + cdn failure: check for a 'good' (well known) file.
     also ping a good CORS service (like google.com). So that it will
     know what kind of cdn fail it is.
+  + rename /lif-kernel/ to /.lif.local/lif-kernel
+  c maybe: kernel.js cache SPA index.html result set by {lif: {spa: true}}
   - when modifing package.json patches, and just F5 fails to update it.
     check in lif-explorer
   - new npm/git version check: only on service restart, or 2 forced fetch
@@ -364,8 +366,6 @@ Post release:
   - add semver support for git (XXX in kernel.js): read all refs.
   - add support for html webapp in lif-kernel/boot.js:
     lif-explorer/client/package.json: "webapp": "index.html"
-  - maybe: rename /lif-kernel/ to /.lif.local/lif-kernel
-  - maybe: kernel.js cache SPA index.html result set by {lif: {spa: true}}
 - add lif-zone/the-guide
 + run node in browser
   + fork all bcoin-org modules imported in lif-coin
@@ -403,9 +403,9 @@ Post release:
   + add 'x' top right to exit err page, and clicking outside the box
   + a progress call to kernel, to know if version correct, if its loading
   - a better test for internet connectivity, that bypasses kernel during load
-  - add npx lif-kernel to run localhost:1842
-  - add npx lif-kernel . to run current package
-  - add npx lif-kernel --domain my-node.com
+  + add npx lif-kernel to run localhost:1842
+  + add npx lif-kernel . to run current package
+  - add npx lif-kernel gateway --domain my-node.com
 - lif-wallet: unconfirmed tretransmit:
   - add to confirmed and unconfirmed transaction page ability to view/copy
     full transaction HEX
