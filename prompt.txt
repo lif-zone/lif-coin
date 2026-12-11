@@ -2021,3 +2021,14 @@ CLAUDE:
 browser/app.jsx Links: a Whois link (https://whois.pub.site) after Block
 Explorer. README.md "In the browser, by URL": a Whois point.
 ---
+USER:
+/blockstream/blocks/ returns 404. it should return the same response as
+/blockstream/blocks. this is generic: wherever there is '/' and nothing after
+it, it should match the pattern without the slash.
+
+CLAUDE:
+lib/node/http.js route_req(): the path is cleaned as the web server (bweb)
+cleans it before matching the routes: double slashes are collapsed and a
+slash at the end is removed. So all routes served on lifnet (blockstream,
+lif_kv) accept a trailing slash.
+---
