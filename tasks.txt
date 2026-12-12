@@ -409,8 +409,51 @@ Post release:
 + Add mechanism so that F5 detects and reloads lif-kernel.
   Can be specific code that once in a second in server_lib.js sums up
   kernel's file dates, and returns it to server as 'version' in html?
-- reg.js ignore submod systematically
+* reg.js ignore submod systematically
 * nodejs support - add browserify packages to compat
+  - the list (from lif-coin package.json lif.overrides). every one gets a
+    file in lif-kernel/compat/ and a line in builtin_nodejs (kernel.js).
+    'bundle': an npm with dependencies, built to one file (as semver_full.js)
+    in the table already (our own code):
+    + events: compat/events.js (lif-coin: npm events ^3.3.0)
+    + net: compat/net.js
+    + tls: compat/tls.js (lif-coin: disabled)
+    + dns: compat/dns.js (lif-coin: disabled)
+    to add, a copy of one npm file:
+    - constants: npm constants-browserify@1.0.0
+    - domain: npm domain-browser@1.2.0
+    - https: npm https-browserify@1.0.0 (uses http)
+    - os: npm os-browserify@0.3.0
+    - path: npm path-browserify@1.0.1
+    - process: npm process@0.11.10
+    - punycode: npm punycode@2.3.1
+    - tty: npm tty-browserify@0.0.1
+    - vm: npm vm-browserify@1.0.0
+    to add, a bundle of an npm:
+    - assert: npm assert@1.5.1 (compat/assert.js of today: 2 lines, replace)
+    - buffer: npm buffer@6.0.3
+    - crypto: npm crypto-browserify@3.12.1 (compat/crypto.js of today: 8
+      lines, only webcrypto. to decide: replace, or keep under another name)
+    - http: npm stream-http@3.2.0
+    - stream: npm readable-stream@4.7.0, also its 5 parts: _stream_duplex,
+      _stream_passthrough, _stream_readable, _stream_transform,
+      _stream_writable
+    - string_decoder: npm string_decoder@1.1.1
+    - timers: npm timers-browserify@1.4.2
+    - url: npm url@0.11.x
+    - util: npm util@0.12.5. sys: the same file
+    - zlib: npm browserify-zlib@0.2.0
+    to add, our own code:
+    - console: one line, the console of the browser (lif-coin: npm
+      console-browserify@1.1.0)
+    - querystring: compat/querystring.js of today (23 lines), or npm
+      querystring-es3@0.2.1. to decide
+    not handled for now (stay in lif-coin):
+    - fs (lif-coin/browser/fs.js), browser-pack, brorand, websocket
+    disabled in lif-coin (npm:_empty), not handled for now. suggestion: an
+    empty module for each:
+    - child-process, cluster (compat/cluster.js of today: 3 lines), dgram,
+      http2, inspector, module, perf_hooks, readline, repl
   * remove lif-coin browserify modules
   * remove bluwallet nodejs modules
   - remove lif-os browserify, path, buffer
