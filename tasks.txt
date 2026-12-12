@@ -405,8 +405,8 @@ Post release:
   - a better test for internet connectivity, that bypasses kernel during load
   + add npx lif-kernel to run localhost:1842
   + add npx lif-kernel . to run current package
-  - add npx lif-kernel gateway --domain my-node.com
-- lif-wallet: unconfirmed tretransmit:
+  + add npx lif-kernel gateway --domain my-node.com
+- lif-wallet: unconfirmed treatment:
   - add to confirmed and unconfirmed transaction page ability to view/copy
     full transaction HEX
   - add to unconfirmed tx page ability to broadcast again transaction.
