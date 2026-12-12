@@ -406,6 +406,9 @@ Post release:
   + add npx lif-kernel gateway --domain my-node.com
 + move BlueWallet/blob/web/stubs/react-native-tcp-socket.js
   to lif-kernel/compat/net.js or tls.js
+* Add mechanism so that F5 detects and reloads lif-kernel.
+  Can be specific code that once in a second in server_lib.js sums up
+  kernel's file dates, and returns it to server as 'version' in html?
 - reg.js ignore submod systematically
 * nodejs support - add browserify packages to compat
   * remove lif-coin browserify modules
