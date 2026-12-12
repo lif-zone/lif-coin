@@ -397,20 +397,14 @@ Post release:
     make sure to use ETag/LMod on request, and make sure 304 response.
   + hi.hs progress_error reload, add /,lif/kernel/memory_clear for the Reload
     button.
-* lif-kenrel loading
++ lif-kenrel loading
   + close error window if it DID load at the end
   + better error than fetch_err: Failed loading Service Worker
   + add 'x' top right to exit err page, and clicking outside the box
   + a progress call to kernel, to know if version correct, if its loading
-  - a better test for internet connectivity, that bypasses kernel during load
   + add npx lif-kernel to run localhost:1842
   + add npx lif-kernel . to run current package
   + add npx lif-kernel gateway --domain my-node.com
-- lif-wallet: unconfirmed treatment:
-  - add to confirmed and unconfirmed transaction page ability to view/copy
-    full transaction HEX
-  - add to unconfirmed tx page ability to broadcast again transaction.
-  - when refresh TX and have unconfirmed - do not delete them
 - instant mine: funding payouts for multiple wins - make sure no addr reuse
 - lif-net incoming server connection
   - add lif-kernel outgoing connections to github lif:net/ip_bridge/http_out.
@@ -423,6 +417,11 @@ Post release:
     Maybe map IPs to virtual 172.16.0.0/15
     allocate virtual IP for server. each local
     server remembers its IP<->rg_id mapping. once finished - reuse oldest.
+- lif-wallet: unconfirmed treatment:
+  - add to confirmed and unconfirmed transaction page ability to view/copy
+    full transaction HEX
+  - add to unconfirmed tx page ability to broadcast again transaction.
+  - when refresh TX and have unconfirmed - do not delete them
 - support 2 VPS: support ns1 ns2 on different IPs: need acme ssl co-ordination in
   startup: proxy dns _acme-challenge from ns2 ns3... to ns1.
   Also need to transport the cert and key from ns1 to ns2 ns3...
@@ -432,6 +431,8 @@ Post release:
   for ns2 to ask fron ns1 for the certificates. ns1 to validate will
   connect back https, validate the self-signed cert match, and then submit
   the key to ns2.
+- lif-kernel loading problems: a better test for internet connectivity,
+  that bypasses kernel during load
 
 Features
 --------
