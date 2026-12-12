@@ -406,6 +406,7 @@ Post release:
   + add npx lif-kernel gateway --domain my-node.com
 + move BlueWallet/blob/web/stubs/react-native-tcp-socket.js
   to lif-kernel/compat/net.js or tls.js
+- reg.js ignore submod systematically
 * nodejs support - add browserify packages to compat
   * remove lif-coin browserify modules
   * remove bluwallet nodejs modules
