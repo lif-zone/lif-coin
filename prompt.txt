@@ -2032,3 +2032,13 @@ cleans it before matching the routes: double slashes are collapsed and a
 slash at the end is removed. So all routes served on lifnet (blockstream,
 lif_kv) accept a trailing slash.
 ---
+USER:
+Lets first start removing the packages we already added (to the kernel's
+built-in table of lif-kernel/compat) from lif-coin and lif-os.
+
+CLAUDE:
+package.json lif.overrides: removed console, constants, domain, events,
+net, os, path, punycode, tty, vm, process. The kernel gives them now
+(lif-kernel/compat, builtin_nodejs in kernel.js). lif-os: the "path"
+dependency (npm:path-browserify) removed from its package.json.
+---
