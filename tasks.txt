@@ -322,7 +322,7 @@ Post release:
     + Port BIP 340 test vectors (15 vectors)
     + Add taproot address tests
     + Write integration tests for taproot transaction signing
-* lif-kernel improvements
++ lif-kernel improvements
   + clean up ?mjs=1 ?cjs=1 ?raw=1 -> ?mjs ?cjs ?raw
   + make ?raw default. in our require/import add ?mjs. Also detect it
     from the request headers. (clean lif-start/style.css)
@@ -359,12 +359,9 @@ Post release:
     know what kind of cdn fail it is.
   + rename /lif-kernel/ to /.lif.local/lif-kernel
   c maybe: kernel.js cache SPA index.html result set by {lif: {spa: true}}
-  - when modifing package.json patches, and just F5 fails to update it.
-    check in lif-explorer
-  - new npm/git version check: only on service restart, or 2 forced fetch
+  + new npm/git version check: only on service restart, or 2 forced fetch
     in 10 seconds. but dont wait for it if there is a version in cache
-  - add semver support for git (XXX in kernel.js): read all refs.
-  - add support for html webapp in lif-kernel/boot.js:
+  + add support for html webapp in lif-kernel/boot.js:
     lif-explorer/client/package.json: "webapp": "index.html"
 + run node in browser
   + fork all bcoin-org modules imported in lif-coin
@@ -404,12 +401,14 @@ Post release:
   + add npx lif-kernel to run localhost:1842
   + add npx lif-kernel . to run current package
   + add npx lif-kernel gateway --domain my-node.com
+  + lif-kernel loading problems: a better test for internet connectivity,
+    that bypasses kernel during load
 + move BlueWallet/blob/web/stubs/react-native-tcp-socket.js
   to lif-kernel/compat/net.js or tls.js
 + Add mechanism so that F5 detects and reloads lif-kernel.
   Can be specific code that once in a second in server_lib.js sums up
   kernel's file dates, and returns it to server as 'version' in html?
-* reg.js ignore submod systematically
++ reg.js ignore submod systematically
 * nodejs support - add browserify packages to compat
   - the list (from lif-coin package.json lif.overrides). every one gets a
     file in lif-kernel/compat/ and a line in builtin_nodejs (kernel.js).
@@ -485,8 +484,10 @@ Post release:
   for ns2 to ask fron ns1 for the certificates. ns1 to validate will
   connect back https, validate the self-signed cert match, and then submit
   the key to ns2.
-- lif-kernel loading problems: a better test for internet connectivity,
-  that bypasses kernel during load
+- lif-kernel improvements
+  - when modifing package.json patches, and just F5 fails to update it.
+    check in lif-explorer
+  - add semver support for git (XXX in kernel.js): read all refs.
 
 Features
 --------
