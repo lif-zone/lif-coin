@@ -41,7 +41,7 @@ Open [fullnode.pub.site](https://fullnode.pub.site), choose **Lifcoin** or
 ```
 git clone https://github.com/lif-zone/lif-coin
 cd lif-coin
-npx lif-serve -p 3000
+npx lif-serve
 ```
 
 Then open http://localhost:3000 in Chrome.
