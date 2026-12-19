@@ -430,7 +430,8 @@ Post release:
     - tty: npm tty-browserify@0.0.1
     - vm: npm vm-browserify@1.0.0
     to add, a bundle of an npm:
-    - assert: npm assert@1.5.1 (compat/assert.js of today: 2 lines, replace)
+    + assert: npm assert@1.5.1 (compat/assert.js of today: 2 lines, replace)
+    - assert@2.1.0 (node v12) missing node v26: CallTracker, partialDeepStrictEqual, Assert
     - buffer: npm buffer@6.0.3
     - crypto: npm crypto-browserify@3.12.1 (compat/crypto.js of today: 8
       lines, only webcrypto. to decide: replace, or keep under another name)
