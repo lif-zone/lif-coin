@@ -2081,3 +2081,10 @@ CLAUDE:
 package.json lif.overrides: "querystring": "npm:querystring-es3@0.2.1"
 removed. lif-kernel's own querystring (the full nodejs API) is used.
 ---
+USER:
+assert: use nodejs assert given by lif-kernel (npm:assert@2.1.0).
+
+CLAUDE:
+package.json: removed the "assert": "^1.5.1" override; the kernel's
+built-in table gives assert@2.1.0.
+---
