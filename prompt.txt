@@ -2042,3 +2042,23 @@ net, os, path, punycode, tty, vm, process. The kernel gives them now
 (lif-kernel/compat, builtin_nodejs in kernel.js). lif-os: the "path"
 dependency (npm:path-browserify) removed from its package.json.
 ---
+USER:
+Now that there are improvements in lif-kernel, see what workarounds can be
+removed/simplified. Make the lif-coin changes first (kernel node_env.js,
+import './style.css', delete the x lines, remove the unused browserify
+dependencies) and load-test the app on port 1812.
+
+CLAUDE:
+- browser/node_env.js removed: browser/_main.js, browser/app.jsx and
+  lib/workers/worker.js import 'lif-kernel/node_env' (same code).
+- browser/main.tsx: import style from './style.css' with {type: 'css'} and
+  document.adoptedStyleSheets, in place of html_stylesheet_add().
+- package.json lif.overrides: the 11 switched off "x ...": "npm:_empty" lines
+  removed.
+- package.json lif.dependencies: 38 packages of browserify's own list removed
+  (none is imported by lib, browser or bin). kept: browserfs, react,
+  react-dom, react-rnd.
+Tested: one first load before and one after (serve, port 1812): the page
+shows, no error, same 174 requests to other hosts, same screenshot. The node
+was not started.
+---
