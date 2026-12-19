@@ -261,7 +261,7 @@ async function rpc_exec(cmd_text){
 
 let link_style = {marginRight: 20};
 const Links = ()=><div style={{margin: '10px 0'}}>
-  <a href="https://wallet.pub.site/?mine" target="_blank" rel="noopener"
+  <a href="https://wallet.pub.site/mine" target="_blank" rel="noopener"
     style={link_style}>Mine coins</a>
   <a href="https://explorer.pub.site" target="_blank" rel="noopener"
     style={link_style}>Block Explorer</a>
