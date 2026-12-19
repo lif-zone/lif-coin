@@ -142,8 +142,13 @@ function duration_text(sec){
   return Math.floor(sec/24/60/60)+' d';
 }
 
+// 1: the easiest (bits 1d00ffff). 2: twice as hard. 148.20 T
 function difficulty_text(d){
-  return d>=1000 ? num(Math.round(d)) : ''+Number(d.toPrecision(4));
+  let units = ['', 'K', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y'];
+  let i = 0;
+  for (; d>=1000 && i<units.length-1; i++)
+    d /= 1000;
+  return i ? d.toFixed(2)+' '+units[i] : ''+Number(d.toPrecision(4));
 }
 
 function hashrate_text(hps){

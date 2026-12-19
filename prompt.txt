@@ -2062,3 +2062,15 @@ Tested: one first load before and one after (serve, port 1812): the page
 shows, no error, same 174 requests to other hosts, same screenshot. The node
 was not started.
 ---
+USER:
+In lif-coin the 'difficulty' was always 0. make the change in
+getMiningInfo(), and add to the plain number a converter (K M G T ...).
+
+CLAUDE:
+- lib/node/rpc.js getMiningInfo(): difficulty is of the chain tip
+  (toDifficulty(this.chain.tip.bits)), as Bitcoin Core. It was of the block
+  template (this.attempt): 0 when no miner asked for one.
+- browser/app.jsx difficulty_text(): under 1000 the plain number (4
+  digits), from 1000 with a unit: 1.00 K, 1.23 M, 148.20 T (K M G T P E Z Y).
+Not run with a node: the formatter was tried on sample numbers.
+---
