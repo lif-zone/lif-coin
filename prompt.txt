@@ -2074,3 +2074,10 @@ CLAUDE:
   digits), from 1000 with a unit: 1.00 K, 1.23 M, 148.20 T (K M G T P E Z Y).
 Not run with a node: the formatter was tried on sample numbers.
 ---
+USER:
+remove lif-coin's querystring override (lif-kernel gives querystring).
+
+CLAUDE:
+package.json lif.overrides: "querystring": "npm:querystring-es3@0.2.1"
+removed. lif-kernel's own querystring (the full nodejs API) is used.
+---

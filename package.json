@@ -60,7 +60,6 @@
       "fs": "npm:lif-coin/browser/fs.js",
       "http": "npm:stream-http@3.2.0",
       "https": "npm:https-browserify@1.0.0",
-      "querystring": "npm:querystring-es3@0.2.1",
       "browser-pack": "^6.1.0",
       "stream": "npm:readable-stream@4.7.0",
       "_stream_duplex": "npm:readable-stream@4.7.0/duplex.js",
