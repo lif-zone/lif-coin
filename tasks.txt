@@ -409,7 +409,7 @@ Post release:
   Can be specific code that once in a second in server_lib.js sums up
   kernel's file dates, and returns it to server as 'version' in html?
 + reg.js ignore submod systematically
-- add lif-kernel/lif-serve//package.json and lif-gateway, to allow npx
++ add lif-kernel/lif-serve//package.json and lif-gateway, to allow npx
 * nodejs support - add browserify packages to compat
   - the list (from lif-coin package.json lif.overrides). every one gets a
     file in lif-kernel/compat/ and a line in builtin_nodejs (kernel.js).
