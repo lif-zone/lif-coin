@@ -2088,3 +2088,9 @@ CLAUDE:
 package.json: removed the "assert": "^1.5.1" override; the kernel's
 built-in table gives assert@2.1.0.
 ---
+USER:
+shorten npx lif-kernel serve to npx lif-serve.
+
+CLAUDE:
+package.json: "serve-web": "npx lif-serve -p 1805".
+---
