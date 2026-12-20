@@ -535,6 +535,8 @@ Low priority:
   - Package relay — submit related txs as a package for CPFP fee evaluation
 - port bitcoin extension https://github.com/hwy419/bitcoin-wallet to lif
 - add LIF testnet: buy lifnet-test.com lifocin-test.com
+- lif-wallet security improvements: validate difficulty is valid in block
+  headers
 
 React rewrite
 -------------
