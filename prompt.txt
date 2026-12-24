@@ -2110,3 +2110,12 @@ lif-kernel: hi.js, tmp.js, README.md. lif-coin: browser/app.jsx,
 README.md. Also lif-start (sites.js, README.md) and BlueWallet-web
 (web/README.md).
 ---
+USER:
+videochat private rooms: the LIF KV answer also gives the owner of the
+key (the address that holds it).
+
+CLAUDE:
+lib/node/fullnode.js: lif_kv_get() adds addr to its answer {tx, vout,
+val}: the address of the output that carries the key (lif_kv_addr()).
+Both for a confirmed key and for one in the mempool.
+---
