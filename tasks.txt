@@ -411,7 +411,7 @@ Post release:
 + reg.js ignore submod systematically
 + add lif-kernel/lif-serve//package.json and lif-gateway, to allow npx
 + lif wallet react rewrite/simplify
-* lif-wallet get_domain/edit_domain UI improvemtns
++ lif-wallet get_domain/edit_domain UI improvemtns
 * nodejs support - add browserify packages to compat
   - the list (from lif-coin package.json lif.overrides). every one gets a
     file in lif-kernel/compat/ and a line in builtin_nodejs (kernel.js).
@@ -478,7 +478,7 @@ Post release:
   - add to confirmed and unconfirmed transaction page ability to view/copy
     full transaction HEX
   - add to unconfirmed tx page ability to broadcast again transaction.
-  - when refresh TX and have unconfirmed - do not delete them
+  + when refresh TX and have unconfirmed - do not delete them
 - add lif-zone/the-guide
 - ssl support 2 VPS: ns1 ns2 on different IPs: need acme ssl co-ordination in
   startup: proxy dns _acme-challenge from ns2 ns3... to ns1.
@@ -496,7 +496,7 @@ Post release:
 
 Features
 --------
-- add an video conf site
++ add an video conf site videochat.pub.site
 - add livecodes.io support
 - add LIF storage (instead of github), for immediate site setup like WIX,
 - add git API, and a website development with WYSIWIG
