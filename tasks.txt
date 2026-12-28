@@ -409,10 +409,18 @@ Post release:
   Can be specific code that once in a second in server_lib.js sums up
   kernel's file dates, and returns it to server as 'version' in html?
 + reg.js ignore submod systematically
++ lif-wallet security improvements: validate difficulty is valid in block
+  headers
++ instant github: pub.site/github:lif-zone/lif-basic
++ inscriptions: added inscription.pub.site
 + add lif-kernel/lif-serve//package.json and lif-gateway, to allow npx
 + lif wallet react rewrite/simplify
 + lif-wallet get_domain/edit_domain UI improvemtns
 + lif-kernel add support for vue and tailwind css
++ add an video conf site videochat.pub.site meet.pub.site
+* add puter.pub.site
+  - add puter--pdf.pub.site puter--sheets.pub.site
+  - add pdf.pub.site
 * nodejs support - add browserify packages to compat
   - the list (from lif-coin package.json lif.overrides). every one gets a
     file in lif-kernel/compat/ and a line in builtin_nodejs (kernel.js).
@@ -497,16 +505,12 @@ Post release:
 
 Features
 --------
-+ add an video conf site videochat.pub.site meet.pub.site
 - add livecodes.io support
 - add LIF storage (instead of github), for immediate site setup like WIX,
 - add git API, and a website development with WYSIWIG
 
 Low priority:
 -------------
-+ instant gh.js: gh--lif-zone--lif-basic.pub.site
-- inscriptions:
-  http://start.localhost:1842/.lif/bitcoin/inscription/c6040c06144c8c95276e34b889cd28cc916425525ec7711a969f17f2c8ef9bd9i0
 - add support for IPFS: wikipedia page
   https://bafybeiemxf5abjwjbikoz4mc3a3dla6ual3jsgpdr4cjr3oz3evfyavhwq.ipfs.inbrowser.link/wiki/
 - add mining control CPU 5% - 100%, in drop down.
@@ -536,10 +540,8 @@ Low priority:
   - wtxid relay (BIP 339) — peers announce txs by witness txid instead of txid
   - addrv2 (BIP 155) — supports Tor v3, I2P, CJDNS addresses
   - Package relay — submit related txs as a package for CPFP fee evaluation
-- port bitcoin extension https://github.com/hwy419/bitcoin-wallet to lif
-- add LIF testnet: buy lifnet-test.com lifocin-test.com
-- lif-wallet security improvements: validate difficulty is valid in block
-  headers
+? port bitcoin extension https://github.com/hwy419/bitcoin-wallet to lif
+? add LIF testnet: buy lifnet-test.com lifocin-test.com
 
 Text source options
 -------------------
