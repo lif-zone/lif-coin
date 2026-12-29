@@ -420,6 +420,10 @@ Post release:
 + add an video conf site videochat.pub.site meet.pub.site
 + add puter.pub.site, puter--pdf.pub.site pdf.pub.site sheets.pub.site
   docs.put.site
+- meet.pub.site:
+  - improve room usability: https://meet.pub.site/ROOM
+  - fix login and private room
+  - fix bug with desktop floating window
 * nodejs support - add browserify packages to compat
   - the list (from lif-coin package.json lif.overrides). every one gets a
     file in lif-kernel/compat/ and a line in builtin_nodejs (kernel.js).
