@@ -48,6 +48,17 @@ Then open http://localhost:3000 in Chrome.
 
 ### In Node.js
 
+Use Node.js 22.7 or later and Git. The first run builds native dependencies,
+which need Python, Make and a C++ compiler on Unix, or Python and the
+Visual Studio C++ build tools on Windows.
+
+```sh
+npx lif-coin --help
+npx lif-coin
+```
+
+To run Lifcoin or Bitcoin from a source checkout, use the following commands.
+
 ```
 git clone https://github.com/lif-zone/lif-coin
 cd lif-coin

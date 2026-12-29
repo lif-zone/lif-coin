@@ -261,15 +261,15 @@ async function rpc_exec(cmd_text){
 
 let link_style = {marginRight: 20};
 const Links = ()=><div style={{margin: '10px 0'}}>
-  <a href="https://wallet.pub.site/mine" target="_blank" rel="noopener"
+  <a href="https://wallet.lif.net/mine" target="_blank" rel="noopener"
     style={link_style}>Mine coins</a>
-  <a href="https://explorer.pub.site" target="_blank" rel="noopener"
+  <a href="https://explorer.lif.net" target="_blank" rel="noopener"
     style={link_style}>Block Explorer</a>
-  <a href="https://whois.pub.site" target="_blank" rel="noopener"
+  <a href="https://whois.lif.net" target="_blank" rel="noopener"
     style={link_style}>WHOIS</a>
-  <a href="https://wallet.pub.site" target="_blank" rel="noopener"
+  <a href="https://wallet.lif.net" target="_blank" rel="noopener"
     style={link_style}>Bright Wallet</a>
-  <a href="https://bluewallet.pub.site" target="_blank" rel="noopener"
+  <a href="https://bluewallet.lif.net" target="_blank" rel="noopener"
     style={link_style}>BlueWallet</a>
 </div>;
 
@@ -303,7 +303,7 @@ const AddressPopup = ({coin, address, on_save, on_close})=>{
         of the block reward is paid to the address of this node. Enter an
         address of your own, to earn it.</p>
       <ol style={{lineHeight: 2}}>
-        <li><a href="https://wallet.pub.site" target="_blank"
+        <li><a href="https://wallet.lif.net" target="_blank"
           rel="noopener"><button type="button">Open Bright Wallet</button>
           </a></li>
         <li>Create a {name} wallet there.</li>

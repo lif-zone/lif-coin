@@ -1,13 +1,24 @@
 {
   "name": "lif-coin",
   "version": "2026.12.28",
-  "description": "Shekel Hi - שקל חי - Green Leaf",
+  "description": "Bitcoin and Lifcoin full node and Electrum server for Node.js and the browser",
+  "homepage": "https://fullnode.lif.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lif-zone/lif-coin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lif-zone/lif-coin/issues"
+  },
   "license": "JPL MIT MTC CHABAD DNA",
   "author": "Fedor Indutny <fedor@indutny.com>",
   "contributors": [
     "Christopher Jeffrey <chjjeffrey@gmail.com>"
   ],
   "keywords": [
+    "lif",
+    "lifcoin",
+    "electrum",
     "bcoin",
     "bitcoin",
     "blockchain",
@@ -15,8 +26,35 @@
     "wallet"
   ],
   "engines": {
-    "node": ">=10.0.0"
+    "node": ">=22.7.0"
   },
+  "files": [
+    "lib/",
+    "bin/bcoin",
+    "bin/bcoin-cli",
+    "bin/btc_node.js",
+    "bin/bwallet",
+    "bin/bwallet-cli",
+    "bin/cli",
+    "bin/lif_node.js",
+    "bin/node",
+    "bin/sha256lifsum.js",
+    "bin/spvnode",
+    "bin/wallet",
+    "browser/_main.js",
+    "browser/app.jsx",
+    "browser/browser_env.js",
+    "browser/fs.js",
+    "browser/lif_node.png",
+    "browser/main.tsx",
+    "browser/proxysocket.js",
+    "browser/screenshot.png",
+    "browser/style.css",
+    "etc/",
+    "migrate/",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
   "dependencies": {
     "bcfg": "github:bcoin-org/bcfg.git#v0.1.7",
     "bcrypto": "github:bcoin-org/bcrypto.git#v5.5.0",
@@ -44,7 +82,7 @@
     "bupnp": "github:bcoin-org/bupnp.git#v0.2.6",
     "bval": "github:bcoin-org/bval.git#v0.1.6",
     "bweb": "github:bcoin-org/bweb.git#v0.1.10",
-    "lif-kernel": "github:lif-zone/lif-kernel#main",
+    "lif-kernel": "^2026.12.28",
     "loady": "github:chjj/loady.git#v0.0.1",
     "n64": "github:chjj/n64.git#v0.2.10",
     "nan": "github:braydonf/nan.git#v2.14.0",
@@ -98,36 +136,6 @@
       "guide-gratis-bible": "github:lif-zone/gratis-bible#252c53a7e51916f6f2bf329b477f1ca6f2016b15"
     }
   },
-  "bundleDependencies": [
-    "bcfg",
-    "bcrypto",
-    "bcurl",
-    "bdb",
-    "bdns",
-    "bevent",
-    "bfile",
-    "bfilter",
-    "bheep",
-    "binet",
-    "blgr",
-    "blru",
-    "blst",
-    "bmutex",
-    "brq",
-    "bs32",
-    "bsert",
-    "bsock",
-    "bsocks",
-    "btcp",
-    "buffer-map",
-    "bufio",
-    "bupnp",
-    "bval",
-    "bweb",
-    "loady",
-    "n64",
-    "nan"
-  ],
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@eslint/json": "2.0.0",
@@ -140,13 +148,13 @@
   },
   "main": "./lib/bcoin.js",
   "bin": {
-    "lif-coin": "./bin/lif_node.js", 
-    "bcoin": "./bin/bcoin",
-    "bcoin-node": "./bin/node",
-    "bcoin-spvnode": "./bin/spvnode",
-    "bwallet": "./bin/bwallet",
-    "bcoin-cli": "./bin/bcoin-cli",
-    "bwallet-cli": "./bin/bwallet-cli"
+    "lif-coin": "bin/lif_node.js",
+    "bcoin": "bin/bcoin",
+    "bcoin-node": "bin/node",
+    "bcoin-spvnode": "bin/spvnode",
+    "bwallet": "bin/bwallet",
+    "bcoin-cli": "bin/bcoin-cli",
+    "bwallet-cli": "bin/bwallet-cli"
   },
   "scripts": {
     "serve": "node bin/lif_node.js",

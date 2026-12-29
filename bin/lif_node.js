@@ -81,8 +81,8 @@ function exit(err){
   console.error(err);
   process.exit(1);
 }
-function usage(err){
-  console.log('node lif_node.js [OPTS]');
+function usage(code=1){
+  console.log('lif-coin [OPTS]');
   console.log('');
   console.log('--address ADDRESS: the mining address to get 10% of block reward');
   console.log('--address-test: mnemonic all all all all all all all all all all all all');
@@ -92,7 +92,7 @@ function usage(err){
   console.log('--publish-no-sync: serve on lifnet also when not synced');
   console.log('--single: this node is probably the only one on its network:');
   console.log('  its synced also without a peer');
-  process.exit(1);
+  process.exit(code);
 }
 export function get_node(){ return node; }
 // Stops the node. main() can be called again after it, also of the other
@@ -109,6 +109,8 @@ export async function main(argv, opt){
   mine_address = null;
   for (; i<argv.length;){
     let a = argv[i++];
+    if (a=='--help' || a=='-h')
+      return usage(0);
     if (a=='--address'){
       let address = argv[i++];
       if (!address)
