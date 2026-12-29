@@ -1,6 +1,6 @@
 {
   "name": "lif-coin",
-  "version": "2026.9.28",
+  "version": "2026.12.28",
   "description": "Shekel Hi - שקל חי - Green Leaf",
   "license": "JPL MIT MTC CHABAD DNA",
   "author": "Fedor Indutny <fedor@indutny.com>",
@@ -140,6 +140,7 @@
   },
   "main": "./lib/bcoin.js",
   "bin": {
+    "lif-coin": "./bin/lif_node.js", 
     "bcoin": "./bin/bcoin",
     "bcoin-node": "./bin/node",
     "bcoin-spvnode": "./bin/spvnode",

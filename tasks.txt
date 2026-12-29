@@ -418,9 +418,8 @@ Post release:
 + lif-wallet get_domain/edit_domain UI improvemtns
 + lif-kernel add support for vue and tailwind css
 + add an video conf site videochat.pub.site meet.pub.site
-* add puter.pub.site
-  - add puter--pdf.pub.site puter--sheets.pub.site
-  - add pdf.pub.site
++ add puter.pub.site, puter--pdf.pub.site pdf.pub.site sheets.pub.site
+  docs.put.site
 * nodejs support - add browserify packages to compat
   - the list (from lif-coin package.json lif.overrides). every one gets a
     file in lif-kernel/compat/ and a line in builtin_nodejs (kernel.js).
