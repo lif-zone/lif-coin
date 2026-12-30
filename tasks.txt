@@ -420,6 +420,8 @@ Post release:
 + add an video conf site videochat.pub.site meet.pub.site
 + add puter.pub.site, puter--pdf.pub.site pdf.pub.site sheets.pub.site
   docs.put.site
+- add https://github.com/web3os-org https://ecmaos.sh/
+  https://github.com/ecmaos/ecmaos
 - meet.pub.site:
   - improve room usability: https://meet.pub.site/ROOM
   - add support for meet-ROOM.pub.site
