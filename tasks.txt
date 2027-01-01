@@ -119,7 +119,6 @@ make wallet.jsx support multiple wallets
 c in Kv_edit_screen: add: Edit and Cancel buttons
 + Mining widget progress in Mine screen, and Mine_pool.
 + tun: add rpc.rconnect()- remote connection. Gives a rpc_sock() object.
-+ move xderry/bfile -> lif-zone/bfile
 + unit tests: github actions: lint+tests
   + lif-coin: node test, lint
   + lif-kernel: kernel, node test, lint
@@ -427,6 +426,11 @@ Post release:
   - add support for meet-ROOM.pub.site
   - fix login and private room
   - fix bug with desktop floating window
+- make lif.zone work:
+  - MX npx lif-gateway --mx {mx_root_domain: "mail.MAILHOST.com"}
+  - lif.zone instead of start.lif.zone or lif-zone.lif.zone:
+    allow setting root:
+    npx gateway --root-domain-webapp github:lif-zone/lif@br_lif
 * nodejs support - add browserify packages to compat
   - the list (from lif-coin package.json lif.overrides). every one gets a
     file in lif-kernel/compat/ and a line in builtin_nodejs (kernel.js).
