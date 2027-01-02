@@ -1,5 +1,7 @@
 # Project Memory: lif-coin
 
+@AGENTS.md
+
 ## CRITICAL — Do this after EVERY task, no exceptions
 After completing any task, ALWAYS append to browser/prompt.txt:
 - A `USER:` block with the user's prompt
